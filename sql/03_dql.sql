@@ -1,0 +1,17 @@
+-- =============================================================
+-- EducaTech · DQL (consultas analíticas)
+-- Responsável: Gabriel
+-- Semestre corrente: '2026.2'
+-- =============================================================
+
+-- TODO 1. Filtro e ordenação: matrículas de 2026.2 com frequência < 75
+--         OU status de reprovação, ORDER BY frequência.
+-- TODO 2. Junção múltipla: INNER JOIN aluno, matricula, turma,
+--         disciplina e professor.
+-- TODO 3. Agregação: por professor, COUNT de turmas e SUM da carga
+--         horária em turmas ativas, do maior para o menor.
+-- TODO 4. Filtro de grupos: por disciplina, HAVING AVG(nota_obtida) < 7.
+-- TODO 5. Lacunas: LEFT JOIN disciplina/turma/matricula em 2026.2,
+--         filtrando IS NULL (disciplinas sem aluno matriculado).
+-- TODO 6. Avançada: CASE WHEN classificando cada aluno como Aprovado,
+--         Reprovado por nota ou Reprovado por frequência.

@@ -1,0 +1,21 @@
+-- =============================================================
+-- EducaTech · DML (carga de dados)
+-- Responsável: Breno
+-- Depende de: esquema lógico (Carlos) e DDL (Bento)
+-- =============================================================
+
+-- 5 a 10 registros por tabela, nesta ordem:
+--   professor, disciplina, aluno, turma, matricula, avaliacao
+--
+-- Os dados precisam gerar:
+--   - aluno reprovado por nota (média < 7,0)
+--   - aluno reprovado por frequência (< 75)
+--   - disciplina sem matrícula no semestre corrente (2026.2)
+--   - turmas em 2026.2 e em pelo menos um semestre anterior
+
+-- TODO: INSERT INTO professor
+-- TODO: INSERT INTO disciplina
+-- TODO: INSERT INTO aluno
+-- TODO: INSERT INTO turma
+-- TODO: INSERT INTO matricula
+-- TODO: INSERT INTO avaliacao

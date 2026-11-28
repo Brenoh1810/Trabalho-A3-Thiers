@@ -1,0 +1,59 @@
+# Trabalho A3 — Banco de Dados · EducaTech
+
+UNA · Prof. Thiérs Hofman / Gustavo Fernandes
+
+Sistema de Gestão Acadêmica **EducaTech** (Opção C), com 6 tabelas:
+`professor`, `disciplina`, `turma`, `aluno`, `matricula` e `avaliacao`.
+
+## Entregáveis
+
+| Entregável | Conteúdo | Rubrica (peso) |
+|---|---|---|
+| PDF de modelagem | DER, esquema lógico, memorial de normalização (1FN, 2FN, 3FN) | Modelagem conceitual e lógica (25%) |
+| Script `.sql` | DDL com PK, FK, NOT NULL, UNIQUE e CHECK | Integridade de esquema (25%) |
+| Script `.sql` | DML com 5 a 10 registros por entidade | Carga de dados (15%) |
+| Script `.sql` | 6 consultas analíticas comentadas | Consultas analíticas (25%) |
+| Script `.sql` | Cabeçalho formal, comentários, snake_case | Organização e documentação (10%) |
+
+## Decisões iniciais
+
+Fechadas em [docs/decisoes-iniciais.md](docs/decisoes-iniciais.md). **Leia antes de começar a sua parte**: todo o resto depende delas.
+
+## Estrutura do repositório
+
+```
+modelagem/        DER, esquema lógico e PDF final            (Carlos)
+docs/             decisões iniciais e memorial de normalização
+sql/01_ddl.sql    CREATE TABLE das 6 tabelas                 (Bento)
+sql/02_dml.sql    INSERTs de 5 a 10 registros por tabela     (Breno)
+sql/03_dql.sql    6 consultas analíticas comentadas          (Gabriel)
+sql/educatech.sql script único final (DDL + DML + DQL)       (Bento, na integração)
+```
+
+## Divisão e ordem de trabalho
+
+| Pessoa | Responsabilidade | Depende de |
+|---|---|---|
+| Carlos | DER, esquema relacional (PK/FK), montagem do PDF final | Decisões iniciais |
+| Bento | DDL e junção final do `.sql` | Esquema lógico (Carlos) |
+| Breno | DML e memorial de normalização | Esquema lógico e DDL |
+| Gabriel | 6 consultas (DQL), cabeçalho formal, revisão de snake_case | Esquema lógico; testes dependem de DDL e DML |
+
+Carlos entrega primeiro, porque o esquema lógico alimenta o DDL, o DML e as consultas.
+
+## Como contribuir
+
+1. `git pull` antes de começar.
+2. Mexa só nos arquivos da sua parte, para evitar conflito.
+3. Commits pequenos, com mensagem dizendo o que mudou (ex.: `ddl: cria tabela turma`).
+4. `git push` ao terminar cada pedaço.
+
+## Checklist de integração final
+
+- [ ] Bento junta DDL, DML e DQL em `sql/educatech.sql`
+- [ ] Rodar o script do zero em banco vazio, sem nenhum erro
+- [ ] Nomes de tabelas e colunas do PDF iguais aos do script
+- [ ] As 6 consultas retornam resultados coerentes com os dados inseridos
+- [ ] Cabeçalho formal, comentários nas consultas e snake_case em tudo
+- [ ] Carlos fecha o PDF (DER, esquema lógico, normalização)
+- [ ] Todos revisam os dois arquivos antes de entregar
