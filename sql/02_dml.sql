@@ -13,7 +13,7 @@ PRAGMA foreign_keys = ON;
 --   3. aluno (8 registros)
 --   4. turma (8 registros)
 --   5. matricula (10 registros)
---   6. avaliacao (10 registros)
+--   6. avaliacao (12 registros)
 
 -- -------------------------------------------------------------
 -- 1. PROFESSOR (titulacao: 'Especialista', 'Mestre', 'Doutor')
@@ -92,4 +92,6 @@ INSERT INTO avaliacao (id_matricula, tipo_avaliacao, nota_obtida, data_lancament
     (4, 'A1', 9.2, '2026-09-25'), -- Matricula 4: media 9.2
     (5, 'A1', 5.5, '2026-09-25'), -- Matricula 5: media 5.5 (< 7.0 -> Reprovado por nota)
     (6, 'A1', 7.8, '2026-09-26'), -- Matricula 6: media 7.8, mas freq 68% -> Reprovado por frequencia
-    (7, 'A1', 4.5, '2026-11-10'); -- Matricula 7: media 4.5 e freq 55% -> Reprovado em ambos
+    (7, 'A1', 4.5, '2026-11-10'), -- Matricula 7: media 4.5 e freq 55% -> Reprovado em ambos
+    (8, 'A1', 8.0, '2026-09-26'), -- Matricula 8: media 8.0 e freq 90% -> Aprovado
+    (9, 'A1', 6.0, '2026-09-26'); -- Matricula 9: media 6.0 e freq 88% -> Reprovado por nota

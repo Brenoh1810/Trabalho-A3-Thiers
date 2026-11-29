@@ -1,19 +1,52 @@
--- ============================================================================
--- EducaTech - Script Consolidado (DDL + DML + DQL)
--- Projeto: Trabalho A3 · Banco de Dados (UNA)
--- Responsavel pela integracao: Bento
+-- =============================================================================
+-- TRABALHO PRATICO A3 - BANCO DE DADOS
+-- Centro Universitario UNA
+-- Professores: Thiers Hofman / Gustavo Fernandes
+--
+-- Sistema: EducaTech - Gestao Academica (Opcao C)
 -- SGBD alvo: SQLite3
--- ============================================================================
+-- Data: 29/11/2026
+--
+-- Integrantes:
+--   Breno Henrique Barbosa Correia     - RA 32517400  (modelagem conceitual e logica)
+--   Bento Ramalho Botelho              - RA 325119554 (DDL e integracao do script)
+--   Carlos Gabriel Claudino de Souza   - RA 325131028 (DML e memorial de normalizacao)
+--   Gabriel de Souza Ribeiro           - RA 32514596  (DQL e documentacao)
+--
+-- Descricao: script unico e autocontido. Apaga as tabelas, se existirem,
+-- recria o esquema com todas as constraints, carrega os dados e executa
+-- as 6 consultas analiticas exigidas no roteiro.
+--
+-- Como executar: sqlite3 educatech.db < educatech.sql
+--
+-- Convencoes: snake_case em tabelas e colunas; semestre letivo corrente = '2026.2'.
+--
+-- Secoes:
+--   0. Preparacao (PRAGMA e DROP TABLE)
+--   1. DDL - criacao das tabelas
+--   2. DML - carga de dados
+--   3. DQL - consultas analiticas
+-- =============================================================================
 
+-- =============================================================================
+-- 0. PREPARACAO
+-- =============================================================================
+
+-- Liga a verificacao de chaves estrangeiras (no SQLite ela vem desligada)
 PRAGMA foreign_keys = ON;
 
--- =============================================================
--- EducaTech · DDL (CREATE TABLE)
--- Responsável: Bento
--- Depende de: esquema lógico (modelagem/, Breno)
--- Padrões: docs/decisoes-iniciais.md
--- =============================================================
+-- Apaga as tabelas na ordem inversa das FKs, para o script poder ser
+-- executado mais de uma vez no mesmo banco
+DROP TABLE IF EXISTS avaliacao;
+DROP TABLE IF EXISTS matricula;
+DROP TABLE IF EXISTS turma;
+DROP TABLE IF EXISTS aluno;
+DROP TABLE IF EXISTS disciplina;
+DROP TABLE IF EXISTS professor;
 
+-- =============================================================================
+-- 1. DDL - CRIACAO DAS TABELAS
+-- =============================================================================
 
 -- Ordem de criação (respeita as FKs):
 --   professor, disciplina, aluno, turma, matricula, avaliacao
@@ -101,14 +134,9 @@ CREATE TABLE IF NOT EXISTS avaliacao (
         ON DELETE CASCADE
 );
 
--- =============================================================
--- EducaTech · DML (INSERT)
--- Responsável: Carlos
--- Depende de: sql/01_ddl.sql (Bento) e esquema lógico (Breno)
--- Padrões: docs/decisoes-iniciais.md
--- =============================================================
-
-PRAGMA foreign_keys = ON;
+-- =============================================================================
+-- 2. DML - CARGA DE DADOS
+-- =============================================================================
 
 -- Ordem de inserção (respeita as FKs):
 --   1. professor (6 registros)
@@ -116,7 +144,7 @@ PRAGMA foreign_keys = ON;
 --   3. aluno (8 registros)
 --   4. turma (8 registros)
 --   5. matricula (10 registros)
---   6. avaliacao (10 registros)
+--   6. avaliacao (12 registros)
 
 -- -------------------------------------------------------------
 -- 1. PROFESSOR (titulacao: 'Especialista', 'Mestre', 'Doutor')
@@ -195,18 +223,13 @@ INSERT INTO avaliacao (id_matricula, tipo_avaliacao, nota_obtida, data_lancament
     (4, 'A1', 9.2, '2026-09-25'), -- Matricula 4: media 9.2
     (5, 'A1', 5.5, '2026-09-25'), -- Matricula 5: media 5.5 (< 7.0 -> Reprovado por nota)
     (6, 'A1', 7.8, '2026-09-26'), -- Matricula 6: media 7.8, mas freq 68% -> Reprovado por frequencia
-    (7, 'A1', 4.5, '2026-11-10'); -- Matricula 7: media 4.5 e freq 55% -> Reprovado em ambos
--- =============================================================
--- Trabalho A3 - Banco de Dados
--- Centro Universitario UNA
--- Professores: Thiers Hofman / Gustavo Fernandes
--- Aluno: Gabriel de Souza Ribeiro - RA 32515696
--- Sistema: EducaTech (Gestao Academica - Opcao C)
--- SGBD: SQLite3
--- Data: 29/11/2026
--- Descricao: consultas analiticas (DQL) do sistema EducaTech
--- Semestre corrente: '2026.2'
--- =============================================================
+    (7, 'A1', 4.5, '2026-11-10'), -- Matricula 7: media 4.5 e freq 55% -> Reprovado em ambos
+    (8, 'A1', 8.0, '2026-09-26'), -- Matricula 8: media 8.0 e freq 90% -> Aprovado
+    (9, 'A1', 6.0, '2026-09-26'); -- Matricula 9: media 6.0 e freq 88% -> Reprovado por nota
+
+-- =============================================================================
+-- 3. DQL - CONSULTAS ANALITICAS
+-- =============================================================================
 
 -- Consulta 1: matriculas do semestre corrente com frequencia abaixo de 75 ou reprovadas, ordenadas pela frequencia
 SELECT a.nome AS aluno,

@@ -29,7 +29,10 @@ docs/             enunciado, divisão de tarefas, decisões iniciais, normaliza�
 sql/01_ddl.sql    CREATE TABLE das 6 tabelas                 (Bento)
 sql/02_dml.sql    INSERTs de 5 a 10 registros por tabela     (Carlos)
 sql/03_dql.sql    6 consultas analíticas comentadas          (Gabriel)
-sql/educatech.sql script único final (DDL + DML + DQL)       (Bento, na integração)
+sql/educatech.sql script único final (DDL + DML + DQL), SQLite3  (Bento, na integração)
+sql/educatech_mssql.sql  mesma coisa adaptada para SQL Server 2016+
+sql/apresentacao_sqlite.sql  extras para apresentar: 4 views (rodar depois do script)
+sql/apresentacao_mssql.sql   extras para apresentar: 4 views e 4 procedures (SQL Server)
 ```
 
 ## Divisão e ordem de trabalho
@@ -52,8 +55,8 @@ Breno entrega primeiro, porque o esquema lógico alimenta o DDL, o DML e as cons
 
 ## Checklist de integração final
 
-- [ ] Bento junta DDL, DML e DQL em `sql/educatech.sql`
-- [ ] Rodar o script do zero em banco vazio, sem nenhum erro
+- [x] Bento junta DDL, DML e DQL em `sql/educatech.sql`
+- [x] Rodar o script do zero em banco vazio, sem nenhum erro (SQLite; versão SQL Server ainda não testada)
 - [ ] Nomes de tabelas e colunas do PDF iguais aos do script
 - [ ] As 6 consultas retornam resultados coerentes com os dados inseridos
 - [ ] Cabeçalho formal, comentários nas consultas e snake_case em tudo
