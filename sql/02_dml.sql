@@ -1,7 +1,7 @@
 -- =============================================================
 -- EducaTech · DML (carga de dados)
--- Responsável: Breno
--- Depende de: esquema lógico (Carlos) e DDL (Bento)
+-- Responsável: Carlos
+-- Depende de: esquema lógico (Breno) e DDL (Bento)
 -- =============================================================
 
 -- 5 a 10 registros por tabela, nesta ordem:

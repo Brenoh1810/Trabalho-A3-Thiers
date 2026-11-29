@@ -2,6 +2,8 @@
 
 UNA · Prof. Thiérs Hofman / Gustavo Fernandes
 
+Enunciado original: [docs/enunciado-a3.pdf](docs/enunciado-a3.pdf) · Divisão de tarefas: [docs/divisao-de-tarefas.pdf](docs/divisao-de-tarefas.pdf)
+
 Sistema de Gestão Acadêmica **EducaTech** (Opção C), com 6 tabelas:
 `professor`, `disciplina`, `turma`, `aluno`, `matricula` e `avaliacao`.
 
@@ -22,10 +24,10 @@ Fechadas em [docs/decisoes-iniciais.md](docs/decisoes-iniciais.md). **Leia antes
 ## Estrutura do repositório
 
 ```
-modelagem/        DER, esquema lógico e PDF final            (Carlos)
-docs/             decisões iniciais e memorial de normalização
+modelagem/        DER, esquema lógico e PDF final            (Breno)
+docs/             enunciado, divisão de tarefas, decisões iniciais, normalização
 sql/01_ddl.sql    CREATE TABLE das 6 tabelas                 (Bento)
-sql/02_dml.sql    INSERTs de 5 a 10 registros por tabela     (Breno)
+sql/02_dml.sql    INSERTs de 5 a 10 registros por tabela     (Carlos)
 sql/03_dql.sql    6 consultas analíticas comentadas          (Gabriel)
 sql/educatech.sql script único final (DDL + DML + DQL)       (Bento, na integração)
 ```
@@ -34,12 +36,12 @@ sql/educatech.sql script único final (DDL + DML + DQL)       (Bento, na integra
 
 | Pessoa | Responsabilidade | Depende de |
 |---|---|---|
-| Carlos | DER, esquema relacional (PK/FK), montagem do PDF final | Decisões iniciais |
-| Bento | DDL e junção final do `.sql` | Esquema lógico (Carlos) |
-| Breno | DML e memorial de normalização | Esquema lógico e DDL |
+| Breno | DER, esquema relacional (PK/FK), montagem do PDF final | Decisões iniciais |
+| Bento | DDL e junção final do `.sql` | Esquema lógico (Breno) |
+| Carlos | DML e memorial de normalização | Esquema lógico e DDL |
 | Gabriel | 6 consultas (DQL), cabeçalho formal, revisão de snake_case | Esquema lógico; testes dependem de DDL e DML |
 
-Carlos entrega primeiro, porque o esquema lógico alimenta o DDL, o DML e as consultas.
+Breno entrega primeiro, porque o esquema lógico alimenta o DDL, o DML e as consultas.
 
 ## Como contribuir
 
@@ -55,5 +57,5 @@ Carlos entrega primeiro, porque o esquema lógico alimenta o DDL, o DML e as con
 - [ ] Nomes de tabelas e colunas do PDF iguais aos do script
 - [ ] As 6 consultas retornam resultados coerentes com os dados inseridos
 - [ ] Cabeçalho formal, comentários nas consultas e snake_case em tudo
-- [ ] Carlos fecha o PDF (DER, esquema lógico, normalização)
+- [ ] Breno fecha o PDF (DER, esquema lógico, normalização)
 - [ ] Todos revisam os dois arquivos antes de entregar

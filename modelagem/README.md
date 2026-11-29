@@ -1,9 +1,9 @@
-# Modelagem (Carlos)
+# Modelagem (Breno)
 
-Coloque aqui:
+| Arquivo | Conteúdo | Status |
+|---|---|---|
+| [der.md](der.md) | DER (diagrama Mermaid) e cardinalidades | Pronto |
+| [esquema-logico.md](esquema-logico.md) | Tabelas, colunas, tipos SQLite, PK, FK e constraints | Pronto |
+| `modelagem.pdf` | PDF final: DER + esquema lógico + memorial de normalização | Depois do memorial (Carlos, em `docs/normalizacao.md`) |
 
-- `der.png` (ou o arquivo-fonte do DER: draw.io, brModelo etc.)
-- `esquema-logico.md` com as 6 tabelas, colunas, tipos, PK e FK
-- `modelagem.pdf`: PDF final (DER + esquema lógico + memorial de normalização)
-
-Use os nomes de `docs/decisoes-iniciais.md`. O memorial de normalização (Breno) fica em `docs/normalizacao.md` e entra no PDF no fim.
+Qualquer mudança de nome de coluna tem que ser feita aqui primeiro e avisada ao grupo, porque o DDL, o DML e as consultas dependem destes nomes.

@@ -15,7 +15,7 @@ Estes quatro pontos valem para o PDF e para o script. Se algum mudar, atualize e
 | `matricula` | Associação aluno ↔ turma (resolve o N:N), com frequência e status |
 | `avaliacao` | Notas de cada matrícula |
 
-Cardinalidades previstas (Carlos confirma no DER):
+Cardinalidades previstas (confirmadas no DER):
 
 - `disciplina` 1:N `turma`
 - `professor` 1:N `turma`
@@ -41,29 +41,30 @@ Cuidados no SQLite:
 **snake_case, minúsculo, sem acento**, igual no script e no PDF.
 
 - Tabelas no singular: `professor`, `disciplina`, `turma`, `aluno`, `matricula`, `avaliacao`.
-- PK: `id_<tabela>` (ex.: `id_professor`, `id_turma`).
+- Colunas = os atributos do enunciado ([enunciado-a3.pdf](enunciado-a3.pdf), Opção C) convertidos de PascalCase para snake_case: `IdProfessor` → `id_professor`, `MatriculaDocente` → `matricula_docente`, `PercentualFrequencia` → `percentual_frequencia`, `SemestreLetivo` → `semestre_letivo` etc. A lista completa está em [modelagem/esquema-logico.md](../modelagem/esquema-logico.md).
 - FK com o **mesmo nome** da PK referenciada (ex.: `turma.id_professor` → `professor.id_professor`).
-- Colunas citadas no enunciado/divisão que devem existir com este nome exato: `ra` (aluno), `matricula_docente` (professor), `cpf`, `nota_obtida` (avaliacao), `frequencia` (matricula), `carga_horaria` (disciplina), `semestre` (turma), `status` (matricula).
 - Constraints nomeadas: `pk_<tabela>`, `fk_<tabela>_<referenciada>`, `uq_<tabela>_<coluna>`, `ck_<tabela>_<coluna>`.
 
 ## 4. Semestre corrente
 
-**`2026.2`**, guardado como texto (`'2026.2'`) na coluna `turma.semestre`.
+**`2026.2`**, guardado como texto (`'2026.2'`) na coluna `turma.semestre_letivo`.
 
-- "Semestre letivo corrente" e "turmas ativas" = turmas com `semestre = '2026.2'`.
+- "Semestre letivo corrente" e "turmas ativas" = turmas com `semestre_letivo = '2026.2'`.
 - O DML deve ter turmas de `2026.2` e pelo menos um semestre anterior (ex.: `2026.1`), para as consultas terem o que filtrar.
 
 ## Regras de negócio que todos usam
 
 | Regra | Valor |
 |---|---|
-| Nota | entre 0 e 10 |
-| Frequência | entre 0 e 100 (%) |
+| `nota_obtida` | entre 0 e 10 |
+| `percentual_frequencia` | entre 0 e 100 |
+| Média do aluno na turma | `AVG(nota_obtida)` das avaliações daquela matrícula |
 | Aprovado | média ≥ 7,0 **e** frequência ≥ 75 |
 | Reprovado por nota | média < 7,0 |
 | Reprovado por frequência | frequência < 75 |
-| Valores de `matricula.status` | `'cursando'`, `'aprovado'`, `'reprovado'`, `'trancado'` |
+
+Os domínios fechados (`status_matricula`, `turno`, `titulacao`, `tipo_avaliacao`) estão no esquema lógico.
 
 ## Próximo passo
 
-Carlos: DER e esquema lógico em `modelagem/`, usando os nomes acima. Assim que o esquema estiver no repositório, Bento começa o DDL.
+O esquema lógico está pronto em [modelagem/esquema-logico.md](../modelagem/esquema-logico.md). Bento já pode começar o DDL.

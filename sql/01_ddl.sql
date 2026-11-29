@@ -1,7 +1,7 @@
 -- =============================================================
 -- EducaTech · DDL (CREATE TABLE)
 -- Responsável: Bento
--- Depende de: esquema lógico (modelagem/, Carlos)
+-- Depende de: esquema lógico (modelagem/, Breno)
 -- Padrões: docs/decisoes-iniciais.md
 -- =============================================================
 
