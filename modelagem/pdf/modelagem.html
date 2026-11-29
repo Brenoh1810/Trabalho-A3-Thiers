@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EducaTech — Documento de Modelagem</title>
+<style>
+  @page { size: A4; margin: 18mm 17mm 18mm 17mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", Arial, sans-serif; font-size: 10.5pt; color: #1f2937; line-height: 1.45; margin: 0; }
+  h1 { font-size: 17pt; color: #1e3a8a; margin: 0 0 10px; padding-bottom: 6px; border-bottom: 2px solid #1e3a8a; }
+  h2 { font-size: 12.5pt; color: #1e3a8a; margin: 18px 0 6px; }
+  h3 { font-size: 11pt; margin: 14px 0 4px; }
+  p { margin: 5px 0 8px; text-align: justify; }
+  code { font-family: Consolas, "Courier New", monospace; font-size: 9.5pt; background: #f3f4f6; padding: 0 3px; border-radius: 2px; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 12px; font-size: 9.5pt; page-break-inside: avoid; }
+  th { background: #1e3a8a; color: white; text-align: left; padding: 4px 7px; font-weight: 600; }
+  td { border-bottom: 1px solid #d1d5db; padding: 3.5px 7px; vertical-align: top; }
+  tr:nth-child(even) td { background: #f9fafb; }
+  .page { page-break-after: always; }
+  .fig { text-align: center; margin: 8px 0 4px; page-break-inside: avoid; }
+  .fig img { width: 100%; }
+  .cap { text-align: center; font-size: 9pt; color: #6b7280; margin: 2px 0 12px; }
+  .schema { page-break-inside: avoid; font-family: Consolas, "Courier New", monospace; font-size: 9.3pt; background: #f3f4f6; padding: 9px 12px; border-left: 3px solid #1e3a8a; white-space: pre; line-height: 1.6; }
+  .schema u { text-decoration: underline; }
+  .schema i { color: #1d4ed8; }
+  .crit { background: #eef4ff; border-left: 3px solid #1e3a8a; padding: 6px 10px; margin: 6px 0 10px; font-size: 10pt; }
+  .ok { color: #047857; font-weight: 600; text-align: center; }
+  .keep { page-break-inside: avoid; }
+  th code { background: transparent; color: white; padding: 0; }
+  h1, h2, h3 { page-break-after: avoid; }
+  ul, ol { margin: 4px 0 8px; padding-left: 22px; }
+  li { margin: 2px 0; }
+
+  /* capa */
+  .capa { height: 255mm; display: flex; flex-direction: column; justify-content: space-between; text-align: center; }
+  .capa .inst { font-size: 12pt; letter-spacing: .5px; color: #374151; line-height: 1.6; }
+  .capa .titulo { font-size: 24pt; font-weight: 700; color: #1e3a8a; margin-top: 10px; }
+  .capa .sub { font-size: 13pt; color: #374151; margin-top: 8px; }
+  .capa .doc { font-size: 15pt; font-weight: 600; margin-top: 34px; }
+  .capa table { width: 80%; margin: 0 auto; font-size: 10.5pt; }
+  .capa .rodape { font-size: 11pt; color: #374151; line-height: 1.6; }
+
+  /* sumario */
+  .sumario li { list-style: none; margin: 3px 0; }
+  .sumario ol { padding-left: 18px; }
+</style>
+</head>
+<body>
+
+<!-- ============================== CAPA ============================== -->
+<div class="page capa">
+  <div class="inst">
+    CENTRO UNIVERSITÁRIO UNA<br>
+    Graduação em TI e Engenharias<br>
+    Unidade Curricular: Banco de Dados
+  </div>
+  <div>
+    <div class="titulo">EducaTech</div>
+    <div class="sub">Sistema de Gestão Acadêmica — Cenário C</div>
+    <div class="doc">Documento de Modelagem<br><span style="font-weight:400;font-size:12pt">Modelo conceitual, modelo lógico e memorial de normalização</span></div>
+  </div>
+  <div>
+    <table>
+      <tr><th>Integrante</th><th>RA</th></tr>
+      <tr><td>Bento Ramalho Botelho</td><td>325119554</td></tr>
+      <tr><td>Breno Henrique Barbosa Correia</td><td>32517400</td></tr>
+      <tr><td>Carlos Gabriel Claudino de Souza</td><td>325131028</td></tr>
+      <tr><td>Gabriel de Souza Ribeiro</td><td>32514596</td></tr>
+    </table>
+  </div>
+  <div class="rodape">
+    Professores: Thiérs Hofman e Gustavo Fernandes<br>
+    Trabalho Prático A3<br>
+    Novembro de 2026
+  </div>
+</div>
+
+<!-- ============================== SUMARIO ============================== -->
+<div class="page">
+  <h1>Sumário</h1>
+  <ol class="sumario">
+    <li>1. Introdução
+      <ol><li>1.1 Cenário e objetivo</li><li>1.2 Decisões de projeto</li><li>1.3 Regras de negócio</li></ol></li>
+    <li>2. Modelo conceitual
+      <ol><li>2.1 Diagrama Entidade-Relacionamento</li><li>2.2 Relacionamentos e cardinalidades</li><li>2.3 Entidade associativa e atributos</li></ol></li>
+    <li>3. Modelo lógico
+      <ol><li>3.1 Diagrama do modelo lógico</li><li>3.2 Esquema relacional</li><li>3.3 Dicionário de dados</li><li>3.4 Portabilidade: SQLite3 e SQL Server</li><li>3.5 Integridade referencial</li></ol></li>
+    <li>4. Memorial de normalização
+      <ol><li>4.1 Primeira Forma Normal (1FN)</li><li>4.2 Segunda Forma Normal (2FN)</li><li>4.3 Terceira Forma Normal (3FN)</li><li>4.4 Resumo de conformidade</li></ol></li>
+  </ol>
+</div>
+
+<!-- ============================== 1. INTRODUCAO ============================== -->
+<h1>1. Introdução</h1>
+
+<h2>1.1 Cenário e objetivo</h2>
+<p>O EducaTech é um sistema de controle acadêmico que registra a matriz de disciplinas, a lotação de professores em turmas semestrais, a matrícula de alunos nessas turmas e o lançamento de notas e frequências. Este documento apresenta a modelagem do banco de dados que sustenta o sistema: o modelo conceitual (DER), o modelo lógico (esquema relacional com chaves e restrições) e a justificativa de normalização até a Terceira Forma Normal.</p>
+<p>O banco deve responder a três perguntas de negócio: quais alunos estão reprovados por nota (média abaixo de 7,0) ou por frequência (abaixo de 75%); qual professor tem a maior carga horária em turmas ativas; e quais disciplinas não têm aluno matriculado no semestre letivo corrente.</p>
+
+<h2>1.2 Decisões de projeto</h2>
+<table>
+  <tr><th style="width:28%">Decisão</th><th>Valor adotado</th></tr>
+  <tr><td>Tabelas</td><td><code>professor</code>, <code>disciplina</code>, <code>turma</code>, <code>aluno</code>, <code>matricula</code> e <code>avaliacao</code></td></tr>
+  <tr><td>SGBD alvo</td><td>SQLite3 (script principal), com versão equivalente para Microsoft SQL Server 2016+ (seção 3.4)</td></tr>
+  <tr><td>Padrão de nomes</td><td><code>snake_case</code>, minúsculo e sem acento; tabelas no singular; colunas iguais aos atributos do enunciado convertidos (ex.: <code>PercentualFrequencia</code> → <code>percentual_frequencia</code>)</td></tr>
+  <tr><td>Chaves</td><td>PK substituta <code>id_&lt;tabela&gt;</code>; FK com o mesmo nome da PK referenciada</td></tr>
+  <tr><td>Constraints</td><td>Nomeadas como <code>pk_</code>, <code>fk_&lt;tabela&gt;_&lt;referenciada&gt;</code>, <code>uq_</code> e <code>ck_</code></td></tr>
+  <tr><td>Semestre corrente</td><td><code>'2026.2'</code>; "turmas ativas" são as turmas com <code>semestre_letivo = '2026.2'</code></td></tr>
+</table>
+
+<h2>1.3 Regras de negócio</h2>
+<table>
+  <tr><th style="width:38%">Regra</th><th>Implementação</th></tr>
+  <tr><td>RA, matrícula docente e CPF são únicos</td><td>UNIQUE em <code>aluno.ra</code>, <code>professor.matricula_docente</code> e <code>aluno.cpf</code></td></tr>
+  <tr><td>Nota entre 0 e 10</td><td>CHECK em <code>avaliacao.nota_obtida</code></td></tr>
+  <tr><td>Frequência entre 0 e 100%</td><td>CHECK em <code>matricula.percentual_frequencia</code></td></tr>
+  <tr><td>Aluno não se matricula duas vezes na mesma turma</td><td>UNIQUE (<code>id_aluno</code>, <code>id_turma</code>)</td></tr>
+  <tr><td>Uma nota de cada tipo (A1, A2, A3) por matrícula</td><td>UNIQUE (<code>id_matricula</code>, <code>tipo_avaliacao</code>)</td></tr>
+  <tr><td>Média do aluno na turma</td><td>Média das notas da matrícula: <code>AVG(nota_obtida)</code></td></tr>
+  <tr><td>Aprovação</td><td>Média ≥ 7,0 e frequência ≥ 75%; abaixo disso, reprovado por nota ou por frequência</td></tr>
+</table>
+
+<!-- ============================== 2. CONCEITUAL ============================== -->
+<div style="page-break-before: always"></div>
+<h1>2. Modelo conceitual</h1>
+
+<h2>2.1 Diagrama Entidade-Relacionamento</h2>
+<p>O DER usa a notação de Peter Chen: entidades em retângulos, relacionamentos em losangos e atributos ligados à entidade, com o identificador marcado em preto. A cardinalidade (mín,máx) escrita junto de cada entidade indica quantas ocorrências dela se associam a uma ocorrência da entidade do outro lado.</p>
+<div class="fig"><img src="der_conceitual.svg" alt="DER conceitual do EducaTech"></div>
+<div class="cap">Figura 1 — DER conceitual do EducaTech (notação de Chen)</div>
+
+<h2>2.2 Relacionamentos e cardinalidades</h2>
+<table>
+  <tr><th style="width:30%">Relacionamento</th><th style="width:12%">Tipo</th><th>Leitura</th></tr>
+  <tr><td>PROFESSOR <i>leciona</i> TURMA</td><td>1:N</td><td>Um professor leciona zero ou mais turmas; cada turma tem exatamente um professor.</td></tr>
+  <tr><td>DISCIPLINA <i>é ofertada em</i> TURMA</td><td>1:N</td><td>Uma disciplina é ofertada em zero ou mais turmas (semestres e turnos diferentes); cada turma é de exatamente uma disciplina.</td></tr>
+  <tr><td>ALUNO ↔ TURMA</td><td>N:N</td><td>Um aluno cursa várias turmas e uma turma tem vários alunos. Resolvido pela entidade associativa MATRICULA.</td></tr>
+  <tr><td>ALUNO <i>realiza</i> MATRICULA</td><td>1:N</td><td>Lado do aluno na associação: cada matrícula é de exatamente um aluno.</td></tr>
+  <tr><td>MATRICULA <i>pertence a</i> TURMA</td><td>N:1</td><td>Lado da turma na associação: cada matrícula é em exatamente uma turma.</td></tr>
+  <tr><td>MATRICULA <i>recebe</i> AVALIACAO</td><td>1:N</td><td>Cada matrícula recebe zero ou mais avaliações (A1, A2, A3); cada avaliação pertence a exatamente uma matrícula.</td></tr>
+</table>
+<p>As cardinalidades mínimas zero do lado "N" são intencionais: uma turma pode ser aberta sem alunos e uma disciplina pode não ter turma no semestre. É exatamente esse caso que a pergunta "quais disciplinas não têm aluno matriculado" procura.</p>
+
+<h2>2.3 Entidade associativa e atributos</h2>
+<p><b>MATRICULA</b> nasce do relacionamento N:N entre ALUNO e TURMA. Ela é promovida a entidade associativa (retângulo com losango na Figura 1) por dois motivos: tem atributos próprios do vínculo (data, frequência e status), e precisa se relacionar com AVALIACAO, já que cada nota pertence a um aluno em uma turma específica.</p>
+<p><b>Frequência e nota ficam em lugares diferentes.</b> A frequência é uma por aluno por turma, logo é atributo de MATRICULA. A nota é uma por avaliação, e um aluno tem várias notas na mesma turma; por isso vira a entidade AVALIACAO em vez de colunas <code>nota1</code>, <code>nota2</code> e <code>nota3</code>.</p>
+<p><b>Não há atributos compostos nem multivalorados.</b> O nome é armazenado inteiro, pois nenhuma consulta usa prenome ou sobrenome isolados; cada pessoa tem um e-mail e um telefone; e as várias notas foram decompostas em linhas de AVALIACAO.</p>
+
+<!-- ============================== 3. LOGICO ============================== -->
+<h1 style="margin-top:22px">3. Modelo lógico</h1>
+
+<h2>3.1 Diagrama do modelo lógico</h2>
+<p>Cada entidade virou uma tabela; os relacionamentos 1:N viraram chaves estrangeiras no lado N; e o N:N entre aluno e turma virou a tabela <code>matricula</code>, com duas chaves estrangeiras. A notação é a de pé-de-galinha.</p>
+<div class="fig"><img src="modelo_logico.svg" alt="Modelo lógico do EducaTech"></div>
+<div class="cap">Figura 2 — Modelo lógico com chaves primárias, estrangeiras e únicas</div>
+
+<div class="keep">
+<h2>3.2 Esquema relacional</h2>
+<p>Notação: <u>sublinhado</u> = chave primária; <i style="color:#1d4ed8">itálico</i> = chave estrangeira, com a tabela referenciada após a seta.</p>
+<div class="schema">professor  (<u>id_professor</u>, matricula_docente, nome, titulacao, email, telefone)
+disciplina (<u>id_disciplina</u>, codigo_disciplina, nome_disciplina, carga_horaria, ementa)
+turma      (<u>id_turma</u>, <i>id_disciplina</i> → disciplina, <i>id_professor</i> → professor,
+            semestre_letivo, turno, sala)
+aluno      (<u>id_aluno</u>, ra, nome, cpf, email, data_ingresso)
+matricula  (<u>id_matricula</u>, <i>id_aluno</i> → aluno, <i>id_turma</i> → turma,
+            data_matricula, percentual_frequencia, status_matricula)
+avaliacao  (<u>id_avaliacao</u>, <i>id_matricula</i> → matricula, tipo_avaliacao,
+            nota_obtida, data_lancamento)</div>
+</div>
+<p>Ordem de criação e de carga, respeitando as dependências: <code>professor</code>, <code>disciplina</code>, <code>aluno</code>, <code>turma</code>, <code>matricula</code>, <code>avaliacao</code>.</p>
+
+<h2>3.3 Dicionário de dados</h2>
+<p>Tipos do SQLite3. Todas as colunas são <code>NOT NULL</code>, exceto as marcadas como opcionais. Datas são gravadas como texto no formato ISO <code>AAAA-MM-DD</code>.</p>
+
+<div class="keep">
+<h3>professor</h3>
+<table>
+  <tr><th style="width:26%">Coluna</th><th style="width:13%">Tipo</th><th>Restrições</th></tr>
+  <tr><td><u>id_professor</u></td><td>INTEGER</td><td>PK, autoincremento</td></tr>
+  <tr><td>matricula_docente</td><td>TEXT</td><td>UNIQUE</td></tr>
+  <tr><td>nome</td><td>TEXT</td><td>—</td></tr>
+  <tr><td>titulacao</td><td>TEXT</td><td>CHECK IN ('Especialista', 'Mestre', 'Doutor')</td></tr>
+  <tr><td>email</td><td>TEXT</td><td>UNIQUE</td></tr>
+  <tr><td>telefone</td><td>TEXT</td><td>opcional</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h3>disciplina</h3>
+<table>
+  <tr><th style="width:26%">Coluna</th><th style="width:13%">Tipo</th><th>Restrições</th></tr>
+  <tr><td><u>id_disciplina</u></td><td>INTEGER</td><td>PK, autoincremento</td></tr>
+  <tr><td>codigo_disciplina</td><td>TEXT</td><td>UNIQUE</td></tr>
+  <tr><td>nome_disciplina</td><td>TEXT</td><td>—</td></tr>
+  <tr><td>carga_horaria</td><td>INTEGER</td><td>CHECK (carga_horaria &gt; 0), em horas</td></tr>
+  <tr><td>ementa</td><td>TEXT</td><td>opcional</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h3>turma</h3>
+<table>
+  <tr><th style="width:26%">Coluna</th><th style="width:13%">Tipo</th><th>Restrições</th></tr>
+  <tr><td><u>id_turma</u></td><td>INTEGER</td><td>PK, autoincremento</td></tr>
+  <tr><td><i>id_disciplina</i></td><td>INTEGER</td><td>FK → disciplina(id_disciplina), ON DELETE RESTRICT</td></tr>
+  <tr><td><i>id_professor</i></td><td>INTEGER</td><td>FK → professor(id_professor), ON DELETE RESTRICT</td></tr>
+  <tr><td>semestre_letivo</td><td>TEXT</td><td>formato AAAA.S (ex.: '2026.2')</td></tr>
+  <tr><td>turno</td><td>TEXT</td><td>CHECK IN ('Manha', 'Tarde', 'Noite')</td></tr>
+  <tr><td>sala</td><td>TEXT</td><td>—</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h3>aluno</h3>
+<table>
+  <tr><th style="width:26%">Coluna</th><th style="width:13%">Tipo</th><th>Restrições</th></tr>
+  <tr><td><u>id_aluno</u></td><td>INTEGER</td><td>PK, autoincremento</td></tr>
+  <tr><td>ra</td><td>TEXT</td><td>UNIQUE</td></tr>
+  <tr><td>nome</td><td>TEXT</td><td>—</td></tr>
+  <tr><td>cpf</td><td>TEXT</td><td>UNIQUE, CHECK (length(cpf) = 11)</td></tr>
+  <tr><td>email</td><td>TEXT</td><td>UNIQUE</td></tr>
+  <tr><td>data_ingresso</td><td>TEXT</td><td>data</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h3>matricula</h3>
+<table>
+  <tr><th style="width:26%">Coluna</th><th style="width:13%">Tipo</th><th>Restrições</th></tr>
+  <tr><td><u>id_matricula</u></td><td>INTEGER</td><td>PK, autoincremento</td></tr>
+  <tr><td><i>id_aluno</i></td><td>INTEGER</td><td>FK → aluno(id_aluno), ON DELETE RESTRICT</td></tr>
+  <tr><td><i>id_turma</i></td><td>INTEGER</td><td>FK → turma(id_turma), ON DELETE RESTRICT</td></tr>
+  <tr><td>data_matricula</td><td>TEXT</td><td>data</td></tr>
+  <tr><td>percentual_frequencia</td><td>REAL</td><td>CHECK (percentual_frequencia BETWEEN 0 AND 100)</td></tr>
+  <tr><td>status_matricula</td><td>TEXT</td><td>CHECK IN ('Cursando', 'Aprovado', 'Reprovado', 'Trancado')</td></tr>
+  <tr><td colspan="3"><b>Restrição de tabela:</b> UNIQUE (id_aluno, id_turma)</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h3>avaliacao</h3>
+<table>
+  <tr><th style="width:26%">Coluna</th><th style="width:13%">Tipo</th><th>Restrições</th></tr>
+  <tr><td><u>id_avaliacao</u></td><td>INTEGER</td><td>PK, autoincremento</td></tr>
+  <tr><td><i>id_matricula</i></td><td>INTEGER</td><td>FK → matricula(id_matricula), ON DELETE CASCADE</td></tr>
+  <tr><td>tipo_avaliacao</td><td>TEXT</td><td>CHECK IN ('A1', 'A2', 'A3')</td></tr>
+  <tr><td>nota_obtida</td><td>REAL</td><td>CHECK (nota_obtida &gt;= 0 AND nota_obtida &lt;= 10)</td></tr>
+  <tr><td>data_lancamento</td><td>TEXT</td><td>data</td></tr>
+  <tr><td colspan="3"><b>Restrição de tabela:</b> UNIQUE (id_matricula, tipo_avaliacao)</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h2>3.4 Portabilidade: SQLite3 e SQL Server</h2>
+<p>O modelo é o mesmo nos dois motores; mudam apenas os tipos e alguns recursos, seguindo a matriz de portabilidade do enunciado.</p>
+<table>
+  <tr><th style="width:30%">Recurso</th><th style="width:35%">SQLite3 (<code>educatech.sql</code>)</th><th>SQL Server (<code>educatech_mssql.sql</code>)</th></tr>
+  <tr><td>Chave autoincremento</td><td>INTEGER PRIMARY KEY AUTOINCREMENT</td><td>INT IDENTITY(1,1)</td></tr>
+  <tr><td>Texto</td><td>TEXT</td><td>VARCHAR(n); CHAR(11) para CPF e CHAR(2) para tipo de avaliação</td></tr>
+  <tr><td>Nota e frequência</td><td>REAL</td><td>DECIMAL(4,2) e DECIMAL(5,2)</td></tr>
+  <tr><td>Datas</td><td>TEXT no formato AAAA-MM-DD</td><td>DATE</td></tr>
+  <tr><td>Impedir exclusão do pai</td><td>ON DELETE RESTRICT</td><td>ON DELETE NO ACTION (mesmo efeito)</td></tr>
+  <tr><td>Verificação de FK</td><td>PRAGMA foreign_keys = ON</td><td>sempre ativa</td></tr>
+</table>
+</div>
+
+<div class="keep">
+<h2>3.5 Integridade referencial</h2>
+<table>
+  <tr><th style="width:36%">Chave estrangeira</th><th style="width:16%">Ao excluir o pai</th><th>Motivo</th></tr>
+  <tr><td>turma → disciplina, professor</td><td>RESTRICT</td><td>Não se exclui disciplina ou professor que ainda tenha turma.</td></tr>
+  <tr><td>matricula → aluno, turma</td><td>RESTRICT</td><td>Não se perde histórico acadêmico ao excluir aluno ou turma.</td></tr>
+  <tr><td>avaliacao → matricula</td><td>CASCADE</td><td>Nota não existe sem matrícula: excluir a matrícula leva as notas junto.</td></tr>
+</table>
+</div>
+
+<!-- ============================== 4. NORMALIZACAO ============================== -->
+<div style="page-break-before: always"></div>
+<h1>4. Memorial de normalização</h1>
+<p>As seis relações do modelo lógico (seção 3.2) foram verificadas contra a Primeira, a Segunda e a Terceira Formas Normais. A análise abaixo mostra, para cada forma normal, o critério, onde o modelo poderia violá-lo e a decisão que evita a violação.</p>
+
+<h2>4.1 Primeira Forma Normal (1FN)</h2>
+<div class="crit"><b>Critério:</b> todos os atributos contêm apenas valores atômicos e escalares, sem grupos repetitivos, vetores ou atributos multivalorados dentro de uma mesma tupla.</div>
+<p><b>Grupos repetitivos de avaliações.</b> Em um modelo não normalizado, as notas de um aluno em uma turma poderiam ficar em colunas repetidas na própria <code>matricula</code> (<code>nota_a1</code>, <code>nota_a2</code>, <code>nota_a3</code>) ou em um único campo de texto (<code>"8.0; 8.5; 9.0"</code>). Isso viola a 1FN, cria um vetor dentro da linha e dificulta agregações como <code>AVG(nota_obtida)</code>. <b>Solução:</b> as avaliações foram extraídas para a tabela <code>avaliacao</code> (1:N com <code>matricula</code>), em que cada tupla guarda um único lançamento (<code>tipo_avaliacao</code>, <code>nota_obtida</code>, <code>data_lancamento</code>).</p>
+<p><b>Atomicidade dos atributos cadastrais.</b></p>
+<ul>
+  <li><b>Identificadores e documentos:</b> <code>cpf</code>, <code>ra</code>, <code>matricula_docente</code> e <code>codigo_disciplina</code> guardam valores únicos e indivisíveis.</li>
+  <li><b>Contatos:</b> cada professor e aluno tem um único <code>email</code> e um único <code>telefone</code>, sem listas separadas por vírgula.</li>
+  <li><b>Nomes e datas:</b> <code>nome</code> e <code>nome_disciplina</code> são mantidos inteiros, pois os requisitos não pedem filtro por prenome ou sobrenome. As datas seguem o formato ISO <code>AAAA-MM-DD</code> e <code>semestre_letivo</code> identifica o período de forma atômica (<code>'2026.2'</code>).</li>
+</ul>
+
+<h2>4.2 Segunda Forma Normal (2FN)</h2>
+<div class="crit"><b>Critério:</b> a relação está na 1FN e todo atributo não-chave depende da chave inteira (e de toda chave candidata composta), sem dependências parciais.</div>
+<p><b>Tabelas com chave simples</b> (<code>professor</code>, <code>disciplina</code>, <code>aluno</code>, <code>turma</code>). A chave primária tem uma só coluna; não existe chave composta, então não há como haver dependência parcial. Atendem à 2FN de imediato.</p>
+<p><b>Tabela associativa <code>matricula</code>.</b> Além da chave substituta <code>id_matricula</code>, tem a chave candidata composta (<code>id_aluno</code>, <code>id_turma</code>), garantida por UNIQUE, que resolve o N:N entre aluno e turma.</p>
+<ul>
+  <li><code>data_matricula</code>, <code>percentual_frequencia</code> e <code>status_matricula</code> dependem do par inteiro, pois descrevem o vínculo de um aluno específico com uma turma específica.</li>
+  <li>Nenhum atributo exclusivo do aluno (<code>nome</code>, <code>ra</code>, <code>cpf</code>) ou da turma (<code>semestre_letivo</code>, <code>turno</code>, <code>sala</code>) foi copiado para <code>matricula</code>, o que evita dependência de só uma parte da chave.</li>
+</ul>
+<p><b>Tabela <code>avaliacao</code>.</b> Tem a chave candidata composta (<code>id_matricula</code>, <code>tipo_avaliacao</code>), garantida por UNIQUE. <code>nota_obtida</code> e <code>data_lancamento</code> dependem da combinação da matrícula com o tipo de prova (A1, A2 ou A3), e não só de <code>id_matricula</code>.</p>
+
+<h2>4.3 Terceira Forma Normal (3FN)</h2>
+<div class="crit"><b>Critério:</b> a relação está na 2FN e nenhum atributo não-chave depende transitivamente da chave, ou seja, não há dependências do tipo X → Y → Z em que Y e Z não são chave.</div>
+<p><b>Separação entre <code>turma</code>, <code>disciplina</code> e <code>professor</code>.</b> Se os dados da disciplina ou do professor ficassem dentro de <code>turma</code>, haveria dependências transitivas:</p>
+<ul>
+  <li><code>id_turma</code> → <code>id_disciplina</code> → {<code>codigo_disciplina</code>, <code>nome_disciplina</code>, <code>carga_horaria</code>, <code>ementa</code>}</li>
+  <li><code>id_turma</code> → <code>id_professor</code> → {<code>matricula_docente</code>, <code>nome</code>, <code>titulacao</code>, <code>email</code>, <code>telefone</code>}</li>
+</ul>
+<p><b>Solução:</b> <code>turma</code> guarda apenas as chaves estrangeiras <code>id_disciplina</code> e <code>id_professor</code> e os atributos da própria oferta (<code>semestre_letivo</code>, <code>turno</code>, <code>sala</code>). Assim, alterar a carga horária de uma disciplina ou a titulação de um professor muda uma única linha, sem anomalias de atualização.</p>
+<p><b>Separação entre <code>matricula</code>, <code>aluno</code> e <code>turma</code>.</b> <code>matricula</code> referencia apenas <code>id_aluno</code> e <code>id_turma</code>, o que impede transitividades como <code>id_matricula</code> → <code>id_aluno</code> → {<code>ra</code>, <code>nome</code>, <code>cpf</code>, <code>email</code>} ou <code>id_matricula</code> → <code>id_turma</code> → {<code>semestre_letivo</code>, <code>sala</code>}.</p>
+<p><b>Independência de <code>status_matricula</code>.</b> O status ('Cursando', 'Aprovado', 'Reprovado', 'Trancado') registra a situação oficial do vínculo na secretaria, incluindo estados que não se derivam de nota ou frequência, como 'Cursando' e 'Trancado'. Por isso depende diretamente de <code>id_matricula</code> e não é redundante com as notas.</p>
+
+<div class="keep">
+<h2>4.4 Resumo de conformidade</h2>
+<table>
+  <tr><th>Tabela</th><th>Chave primária</th><th>Chaves candidatas / únicas</th><th style="text-align:center">1FN</th><th style="text-align:center">2FN</th><th style="text-align:center">3FN</th></tr>
+  <tr><td><code>professor</code></td><td>id_professor</td><td>matricula_docente; email</td><td class="ok">Atende</td><td class="ok">Atende</td><td class="ok">Atende</td></tr>
+  <tr><td><code>disciplina</code></td><td>id_disciplina</td><td>codigo_disciplina</td><td class="ok">Atende</td><td class="ok">Atende</td><td class="ok">Atende</td></tr>
+  <tr><td><code>aluno</code></td><td>id_aluno</td><td>ra; cpf; email</td><td class="ok">Atende</td><td class="ok">Atende</td><td class="ok">Atende</td></tr>
+  <tr><td><code>turma</code></td><td>id_turma</td><td>—</td><td class="ok">Atende</td><td class="ok">Atende</td><td class="ok">Atende</td></tr>
+  <tr><td><code>matricula</code></td><td>id_matricula</td><td>(id_aluno, id_turma)</td><td class="ok">Atende</td><td class="ok">Atende</td><td class="ok">Atende</td></tr>
+  <tr><td><code>avaliacao</code></td><td>id_avaliacao</td><td>(id_matricula, tipo_avaliacao)</td><td class="ok">Atende</td><td class="ok">Atende</td><td class="ok">Atende</td></tr>
+</table>
+</div>
+
+</body>
+</html>

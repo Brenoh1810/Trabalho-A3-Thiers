@@ -56,7 +56,7 @@ Breno entrega primeiro, porque o esquema lógico alimenta o DDL, o DML e as cons
 ## Checklist de integração final
 
 - [x] Bento junta DDL, DML e DQL em `sql/educatech.sql`
-- [x] Rodar o script do zero em banco vazio, sem nenhum erro (SQLite; versão SQL Server ainda não testada)
+- [x] Rodar o script do zero em banco vazio, sem nenhum erro (SQLite e SQL Server 2022, incluindo views e procedures)
 - [ ] Nomes de tabelas e colunas do PDF iguais aos do script
 - [ ] As 6 consultas retornam resultados coerentes com os dados inseridos
 - [ ] Cabeçalho formal, comentários nas consultas e snake_case em tudo
