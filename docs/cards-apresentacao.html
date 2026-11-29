@@ -1,0 +1,475 @@
+<title>Cards da Apresentação EducaTech</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: faixa comum no topo, abas por integrante, e o card da pessoa em duas colunas (fala + perguntas | demo + arquivos) */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #18202e;
+  --muted: #5b6474;
+  --line: #dde1e8;
+  --code-bg: #eef1f5;
+  --brand: #1e3a8a;
+  --p-breno: #1d4ed8;
+  --p-bento: #0f766e;
+  --p-carlos: #b45309;
+  --p-gabriel: #7c3aed;
+  --ok: #047857;
+  --err: #b91c1c;
+  --font-display: "Space Grotesk", "Segoe UI", Arial, sans-serif;
+  --font-body: "Inter", "Segoe UI", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f141c; --surface: #171e29; --ink: #e6e9ef; --muted: #9aa3b2; --line: #2a3342; --code-bg: #1f2835;
+    --brand: #93b4ff; --p-breno: #7aa2ff; --p-bento: #4fd1c5; --p-carlos: #f6ad55; --p-gabriel: #b794f4;
+    --ok: #6ee7b7; --err: #fca5a5; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f141c; --surface: #171e29; --ink: #e6e9ef; --muted: #9aa3b2; --line: #2a3342; --code-bg: #1f2835;
+  --brand: #93b4ff; --p-breno: #7aa2ff; --p-bento: #4fd1c5; --p-carlos: #f6ad55; --p-gabriel: #b794f4;
+  --ok: #6ee7b7; --err: #fca5a5; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+.wrap { max-width: 1120px; margin: 0 auto; padding-block: 28px 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: grid; gap: 22px; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; }
+h1 { font-size: 1.9rem; letter-spacing: -0.01em; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); font-family: var(--font-body); font-weight: 600; }
+p { margin: 0; }
+code, pre { font-family: var(--font-mono); font-size: 0.86em; }
+code { background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+
+header.top { display: grid; gap: 6px; }
+header.top .sub { color: var(--muted); max-width: 70ch; }
+
+.common { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px 18px; display: grid; gap: 14px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 10px 22px; }
+.fact { display: grid; gap: 2px; min-width: 0; }
+.fact b { font-family: var(--font-display); font-size: 1.05rem; font-variant-numeric: tabular-nums; }
+.fact span { color: var(--muted); font-size: 0.86rem; }
+.order { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; font-size: 0.9rem; }
+.order .step { padding: 3px 10px; border-radius: 999px; border: 1px solid var(--line); font-weight: 600; }
+.order .arrow { color: var(--muted); }
+
+nav.tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+nav.tabs button { font: inherit; font-weight: 600; cursor: pointer; padding: 9px 16px; border-radius: 8px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); display: flex; gap: 8px; align-items: center; }
+nav.tabs button .dot { width: 10px; height: 10px; border-radius: 50%; background: var(--c); }
+nav.tabs button[aria-selected="true"] { border-color: var(--c); box-shadow: inset 0 -3px 0 var(--c); }
+nav.tabs button:focus-visible, .copy:focus-visible, summary:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+
+.person { --c: var(--brand); background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--c); border-radius: 10px; padding: 22px; display: grid; gap: 22px; }
+.person-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 20px; align-items: baseline; }
+.person-head .role { color: var(--muted); }
+.weight { font-family: var(--font-display); font-weight: 700; color: var(--c); font-size: 1.05rem; white-space: nowrap; }
+.cols { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 26px; }
+@media (max-width: 820px) { .cols { grid-template-columns: minmax(0, 1fr); } }
+.col { display: grid; gap: 20px; align-content: start; min-width: 0; }
+section.block { display: grid; gap: 8px; min-width: 0; }
+ul.did { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.speech { border-left: 3px solid var(--c); padding: 4px 0 4px 14px; display: grid; gap: 8px; }
+.speech p { max-width: 68ch; }
+
+details { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
+details + details { margin-top: 6px; }
+summary { cursor: pointer; padding: 9px 12px; font-weight: 600; list-style: none; display: flex; gap: 10px; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: "+"; color: var(--c); font-family: var(--font-mono); font-weight: 600; }
+details[open] summary::before { content: "−"; }
+details .ans { padding: 0 12px 11px 32px; color: var(--ink); }
+details .ans p + p { margin-top: 6px; }
+
+.demo { display: grid; gap: 4px; min-width: 0; }
+.demo .label { font-size: 0.88rem; font-weight: 600; }
+.codebox { position: relative; background: var(--code-bg); border-radius: 8px; border: 1px solid var(--line); min-width: 0; }
+.codebox pre { margin: 0; padding: 10px 12px; padding-right: 74px; overflow-x: auto; white-space: pre; line-height: 1.5; }
+.copy { position: absolute; top: 6px; right: 6px; font: inherit; font-size: 0.75rem; font-weight: 600; padding: 3px 9px; border-radius: 6px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); cursor: pointer; }
+.expect { font-size: 0.86rem; color: var(--muted); }
+.expect.err b { color: var(--err); }
+.expect.ok b { color: var(--ok); }
+
+table.q { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+table.q th { text-align: left; color: var(--muted); font-weight: 600; border-bottom: 1px solid var(--line); padding: 5px 8px 5px 0; }
+table.q td { border-bottom: 1px solid var(--line); padding: 6px 8px 6px 0; vertical-align: top; }
+table.q td:first-child { font-family: var(--font-display); font-weight: 700; color: var(--c); white-space: nowrap; }
+.tablewrap { overflow-x: auto; }
+ul.files { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap: 3px; }
+.foot { color: var(--muted); font-size: 0.82rem; }
+@media (prefers-reduced-motion: no-preference) { .person { animation: in .18s ease-out; } @keyframes in { from { opacity: .6; transform: translateY(3px); } to { opacity: 1; transform: none; } } }
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <h1>Cards da apresentação · EducaTech</h1>
+    <p class="sub">Um card por integrante: o que você fez, o que falar em cerca de um minuto, as perguntas que o professor pode fazer (clique para ver a resposta) e os comandos para demonstrar ao vivo.</p>
+  </header>
+
+  <section class="common" aria-label="Informações comuns">
+    <h3>Todo mundo precisa saber</h3>
+    <div class="facts">
+      <div class="fact"><b>6 tabelas</b><span>professor, disciplina, turma, aluno, matricula, avaliacao</span></div>
+      <div class="fact"><b>51 registros</b><span>6 professores, 7 disciplinas, 8 alunos, 8 turmas, 10 matrículas, 12 avaliações</span></div>
+      <div class="fact"><b>Semestre 2026.2</b><span>"Turmas ativas" = <code>semestre_letivo = '2026.2'</code>; 2026.1 é o anterior</span></div>
+      <div class="fact"><b>Aprovado</b><span>média ≥ 7,0 e frequência ≥ 75%</span></div>
+      <div class="fact"><b>SQLite3</b><span>script principal; versão SQL Server testada no SQL Server 2022</span></div>
+      <div class="fact"><b>snake_case</b><span>nomes do enunciado convertidos: <code>PercentualFrequencia</code> → <code>percentual_frequencia</code></span></div>
+    </div>
+    <div class="order" aria-label="Ordem sugerida de apresentação">
+      <span style="color:var(--muted)">Ordem sugerida, que segue a dependência do trabalho:</span>
+      <span class="step" style="border-color:var(--p-breno)">Breno · modelagem</span><span class="arrow">→</span>
+      <span class="step" style="border-color:var(--p-bento)">Bento · DDL</span><span class="arrow">→</span>
+      <span class="step" style="border-color:var(--p-carlos)">Carlos · dados e normalização</span><span class="arrow">→</span>
+      <span class="step" style="border-color:var(--p-gabriel)">Gabriel · consultas</span>
+    </div>
+  </section>
+
+  <nav class="tabs" role="tablist" aria-label="Integrantes">
+    <button role="tab" id="tab-breno" aria-controls="breno" style="--c:var(--p-breno)"><span class="dot"></span>Breno</button>
+    <button role="tab" id="tab-bento" aria-controls="bento" style="--c:var(--p-bento)"><span class="dot"></span>Bento</button>
+    <button role="tab" id="tab-carlos" aria-controls="carlos" style="--c:var(--p-carlos)"><span class="dot"></span>Carlos</button>
+    <button role="tab" id="tab-gabriel" aria-controls="gabriel" style="--c:var(--p-gabriel)"><span class="dot"></span>Gabriel</button>
+  </nav>
+
+  <!-- ======================= BRENO ======================= -->
+  <article class="person" id="breno" role="tabpanel" aria-labelledby="tab-breno" style="--c:var(--p-breno)">
+    <div class="person-head">
+      <div><h2>Breno Henrique Barbosa Correia</h2><p class="role">Modelagem conceitual e lógica · PDF de modelagem</p></div>
+      <span class="weight">25% da nota</span>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <section class="block">
+          <h3>O que você fez</h3>
+          <ul class="did">
+            <li>Decisões iniciais: tema, SGBD, padrão de nomes e semestre corrente</li>
+            <li>DER conceitual em notação de Chen, com cardinalidades (mín,máx)</li>
+            <li>Modelo lógico com PK, FK e UNIQUE, e o dicionário de dados</li>
+            <li>Montagem do PDF final, com o memorial do Carlos</li>
+            <li>Extras: versão SQL Server, 4 views e 4 procedures</li>
+          </ul>
+        </section>
+        <section class="block">
+          <h3>O que falar (cerca de 1 minuto)</h3>
+          <div class="speech">
+            <p>O EducaTech controla disciplinas, turmas, professores, alunos, matrículas e notas. Partimos das seis tabelas mínimas do enunciado.</p>
+            <p>No DER, professor e disciplina têm relação 1:N com turma. Aluno e turma têm relação N:N, resolvida pela entidade associativa matrícula. A matrícula guarda o que é do vínculo: data, frequência e status.</p>
+            <p>As notas viraram uma tabela própria, a avaliação, ligada à matrícula. Guardar nota1, nota2 e nota3 na matrícula criaria um grupo repetitivo, o que quebra a 1FN.</p>
+            <p>No modelo lógico, cada tabela tem uma chave substituta <code>id_</code>, e as regras do negócio viraram constraints: RA, CPF e matrícula docente únicos, nota de 0 a 10 e frequência de 0 a 100.</p>
+          </div>
+        </section>
+        <section class="block">
+          <h3>Perguntas prováveis</h3>
+          <div>
+            <details><summary>Por que matrícula é uma entidade associativa e não só um relacionamento?</summary><div class="ans"><p>Porque ela tem atributos próprios (data, frequência, status) e precisa se relacionar com outra entidade, a avaliação. Um relacionamento simples não pode ser "pai" de outra tabela.</p></div></details>
+            <details><summary>Por que usar id_matricula em vez da chave composta (id_aluno, id_turma)?</summary><div class="ans"><p>A chave simples deixa a FK de avaliação com uma coluna só. A regra de não repetir aluno na turma continua garantida pelo <code>UNIQUE (id_aluno, id_turma)</code>, que funciona como chave candidata.</p></div></details>
+            <details><summary>Como se lê a cardinalidade (1,1) e (0,N) no DER?</summary><div class="ans"><p>O par fica junto da entidade e diz quantas ocorrências dela se ligam a uma do outro lado. Em professor–turma: cada turma tem (1,1) professor, e cada professor tem de (0,N) turmas.</p></div></details>
+            <details><summary>Qual a diferença entre o modelo conceitual e o lógico?</summary><div class="ans"><p>O conceitual mostra entidades, atributos e relacionamentos, sem pensar em tabelas. O lógico já é o esquema relacional: tabelas, colunas, tipos, PK, FK e o N:N transformado em tabela.</p></div></details>
+            <details><summary>Por que a frequência fica na matrícula e a nota na avaliação?</summary><div class="ans"><p>A frequência é uma por aluno em cada turma, então pertence ao vínculo. A nota é uma por prova (A1, A2, A3), e há várias por matrícula, então vira linhas de outra tabela.</p></div></details>
+            <details><summary>Por que RESTRICT na maioria das FKs e CASCADE em avaliação?</summary><div class="ans"><p>RESTRICT impede apagar professor, disciplina, aluno ou turma que ainda tenham registros ligados, preservando o histórico. Nota não existe sem matrícula, então apagar a matrícula leva as notas junto.</p></div></details>
+            <details><summary>Por que SQLite?</summary><div class="ans"><p>Roda sem servidor, qualquer pessoa testa o script do zero em segundos, e tem PK, FK, NOT NULL, UNIQUE e CHECK. Também fizemos a versão SQL Server, seguindo a matriz de portabilidade do enunciado, e testamos no SQL Server 2022.</p></div></details>
+          </div>
+        </section>
+      </div>
+      <div class="col">
+        <section class="block">
+          <h3>Para mostrar</h3>
+          <div class="demo"><span class="label">Abra o PDF nas figuras</span><p class="expect">Figura 1 (DER, página 4) e Figura 2 (modelo lógico, página 5) de <code>modelagem/modelagem.pdf</code>.</p></div>
+          <div class="demo"><span class="label">Extra no SQL Server: boletim de um aluno por procedure</span>
+            <div class="codebox"><pre>EXEC sp_boletim_aluno @ra = '202510002';</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect ok"><b>Esperado:</b> o histórico do Bruno, reprovado por nota em 2026.1 e com média 5,50 em 2026.2.</p></div>
+          <div class="demo"><span class="label">Extra no SQL Server: regra de negócio na procedure</span>
+            <div class="codebox"><pre>EXEC sp_lancar_nota @id_matricula = 10,
+     @tipo_avaliacao = 'A1', @nota_obtida = 7.0;</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect err"><b>Esperado:</b> erro 50003, "Nao e possivel lancar nota em matricula trancada" (é a Camila).</p></div>
+        </section>
+        <section class="block">
+          <h3>Seus arquivos</h3>
+          <ul class="files">
+            <li><code>modelagem/modelagem.pdf</code>: o entregável 1</li>
+            <li><code>modelagem/esquema-logico.md</code> e <code>modelagem/der.md</code></li>
+            <li><code>docs/decisoes-iniciais.md</code></li>
+            <li><code>sql/educatech_mssql.sql</code> e <code>sql/apresentacao_mssql.sql</code></li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <!-- ======================= BENTO ======================= -->
+  <article class="person" id="bento" role="tabpanel" aria-labelledby="tab-bento" style="--c:var(--p-bento)" hidden>
+    <div class="person-head">
+      <div><h2>Bento Ramalho Botelho</h2><p class="role">DDL (criação das tabelas) e integração do script único</p></div>
+      <span class="weight">25% da nota</span>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <section class="block">
+          <h3>O que você fez</h3>
+          <ul class="did">
+            <li><code>CREATE TABLE</code> das 6 tabelas, com tipos do SQLite</li>
+            <li>Constraints nomeadas: <code>pk_</code>, <code>fk_</code>, <code>uq_</code> e <code>ck_</code></li>
+            <li>CHECK de nota (0 a 10), frequência (0 a 100), turno, titulação, status, tipo de avaliação, carga horária e CPF</li>
+            <li>UNIQUE compostos: (id_aluno, id_turma) e (id_matricula, tipo_avaliacao)</li>
+            <li>Junção de DDL, DML e DQL em <code>sql/educatech.sql</code></li>
+          </ul>
+        </section>
+        <section class="block">
+          <h3>O que falar (cerca de 1 minuto)</h3>
+          <div class="speech">
+            <p>O DDL transforma o modelo lógico em tabelas. A ordem de criação segue as dependências: primeiro professor, disciplina e aluno, depois turma, matrícula e avaliação.</p>
+            <p>Toda regra do negócio virou uma constraint com nome, então qualquer dado inválido é recusado pelo próprio banco e a mensagem de erro diz qual regra foi quebrada.</p>
+            <p>O script único começa ligando a verificação de chave estrangeira e apagando as tabelas na ordem inversa. Assim ele roda do início ao fim sem intervenção, quantas vezes for preciso.</p>
+          </div>
+        </section>
+        <section class="block">
+          <h3>Perguntas prováveis</h3>
+          <div>
+            <details><summary>Para que serve o PRAGMA foreign_keys = ON?</summary><div class="ans"><p>No SQLite, a verificação de chave estrangeira vem desligada por padrão. Sem esse comando, o banco aceitaria uma turma com disciplina que não existe.</p></div></details>
+            <details><summary>Por que o DROP TABLE é na ordem inversa?</summary><div class="ans"><p>Porque uma tabela filha depende da pai. Apagando primeiro avaliação e matrícula, nenhuma FK impede apagar as tabelas de cima.</p></div></details>
+            <details><summary>Qual a diferença entre PRIMARY KEY e UNIQUE?</summary><div class="ans"><p>Os dois impedem valor repetido. A PK é a identidade da linha (uma por tabela, não aceita nulo) e é para onde as FKs apontam. UNIQUE marca outras colunas que também não podem repetir, como RA, CPF e e-mail.</p></div></details>
+            <details><summary>Por que dar nome às constraints?</summary><div class="ans"><p>A mensagem de erro passa a dizer qual regra falhou, por exemplo <code>ck_avaliacao_nota_obtida</code>, e fica fácil alterar ou remover uma regra específica depois.</p></div></details>
+            <details><summary>Por que datas ficam como TEXT no SQLite?</summary><div class="ans"><p>O SQLite não tem tipo DATE próprio. O formato ISO AAAA-MM-DD ordena e compara corretamente como texto. Na versão SQL Server usamos o tipo DATE.</p></div></details>
+            <details><summary>Como o banco impede um aluno de se matricular duas vezes na mesma turma?</summary><div class="ans"><p>Pelo <code>UNIQUE (id_aluno, id_turma)</code> na matrícula. Dá para mostrar ao vivo com o terceiro comando ao lado.</p></div></details>
+          </div>
+        </section>
+      </div>
+      <div class="col">
+        <section class="block">
+          <h3>Para mostrar (no SQLite, depois de rodar o script)</h3>
+          <div class="demo"><span class="label">1. Rodar o script do zero</span>
+            <div class="codebox"><pre>sqlite3 educatech.db &lt; sql/educatech.sql</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect ok"><b>Esperado:</b> roda sem erro e mostra as 6 consultas. Pode rodar de novo: o DROP TABLE recria tudo.</p></div>
+          <div class="demo"><span class="label">2. CHECK: nota fora da faixa</span>
+            <div class="codebox"><pre>INSERT INTO avaliacao (id_matricula, tipo_avaliacao, nota_obtida, data_lancamento)
+VALUES (4, 'A2', 11, '2026-11-30');</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect err"><b>Erro:</b> CHECK constraint failed: ck_avaliacao_nota_obtida</p></div>
+          <div class="demo"><span class="label">3. UNIQUE composto: matrícula repetida</span>
+            <div class="codebox"><pre>INSERT INTO matricula (id_aluno, id_turma, data_matricula, percentual_frequencia, status_matricula)
+VALUES (1, 3, '2026-08-10', 90, 'Cursando');</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect err"><b>Erro:</b> UNIQUE constraint failed: matricula.id_aluno, matricula.id_turma</p></div>
+          <div class="demo"><span class="label">4. FK com RESTRICT: apagar professor que tem turma</span>
+            <div class="codebox"><pre>DELETE FROM professor WHERE id_professor = 1;</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect err"><b>Erro:</b> FOREIGN KEY constraint failed</p></div>
+          <div class="demo"><span class="label">5. CHECK de domínio: turno inválido</span>
+            <div class="codebox"><pre>INSERT INTO turma (id_disciplina, id_professor, semestre_letivo, turno, sala)
+VALUES (1, 1, '2026.2', 'Madrugada', 'Sala 1');</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect err"><b>Erro:</b> CHECK constraint failed: ck_turma_turno</p></div>
+        </section>
+        <section class="block">
+          <h3>Seus arquivos</h3>
+          <ul class="files">
+            <li><code>sql/01_ddl.sql</code>: o DDL separado</li>
+            <li><code>sql/educatech.sql</code>: o script único, o entregável 2</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <!-- ======================= CARLOS ======================= -->
+  <article class="person" id="carlos" role="tabpanel" aria-labelledby="tab-carlos" style="--c:var(--p-carlos)" hidden>
+    <div class="person-head">
+      <div><h2>Carlos Gabriel Claudino de Souza</h2><p class="role">DML (carga de dados) e memorial de normalização</p></div>
+      <span class="weight">15% + parte dos 25% da modelagem</span>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <section class="block">
+          <h3>O que você fez</h3>
+          <ul class="did">
+            <li>INSERTs de 6 a 12 registros por tabela, na ordem das FKs</li>
+            <li>Dados planejados para cada consulta ter resultado</li>
+            <li>Memorial de normalização: 1FN, 2FN e 3FN, com o quadro de conformidade</li>
+          </ul>
+        </section>
+        <section class="block">
+          <h3>O que falar (cerca de 1 minuto)</h3>
+          <div class="speech">
+            <p>Os dados foram montados para provar que as consultas funcionam. Tem aluno aprovado, reprovado por nota, reprovado por frequência, uma matrícula trancada, turmas em 2026.1 e 2026.2, e disciplinas sem aluno no semestre atual.</p>
+            <p>A ordem dos INSERTs respeita as chaves estrangeiras: professor, disciplina e aluno primeiro, depois turma, matrícula e avaliação.</p>
+            <p>Na normalização: a 1FN tirou as notas repetidas de dentro da matrícula. A 2FN é garantida porque nenhum atributo depende só de parte de uma chave composta. A 3FN, porque turma guarda só as FKs de disciplina e professor, e não os dados deles.</p>
+          </div>
+        </section>
+        <section class="block">
+          <h3>Perguntas prováveis</h3>
+          <div>
+            <details><summary>Por que essa ordem nos INSERTs?</summary><div class="ans"><p>Uma linha filha só pode apontar para uma linha pai que já existe. Inserir uma turma antes da disciplina dela daria erro de FK.</p></div></details>
+            <details><summary>Como você sabia os ids para usar nas FKs?</summary><div class="ans"><p>O autoincremento começa em 1 e o script apaga e recria as tabelas, então os ids saem sempre na mesma ordem dos INSERTs. Os comentários no DML marcam o id de cada turma e matrícula.</p></div></details>
+            <details><summary>Explique a 2FN na tabela matrícula.</summary><div class="ans"><p>A chave candidata é (id_aluno, id_turma). Data, frequência e status dependem do par inteiro, porque descrevem aquele aluno naquela turma. Nome do aluno ou sala da turma dependeriam só de uma parte, por isso ficam nas tabelas deles.</p></div></details>
+            <details><summary>Dê um exemplo de dependência transitiva que foi evitada.</summary><div class="ans"><p>Se turma guardasse a carga horária: id_turma → id_disciplina → carga_horaria. Mudar a carga de uma disciplina obrigaria a mudar várias turmas. Por isso a carga fica só na disciplina.</p></div></details>
+            <details><summary>status_matricula não é redundante com nota e frequência?</summary><div class="ans"><p>Não. Ele registra a situação oficial na secretaria, e estados como "Cursando" e "Trancado" não saem das notas. A situação calculada (aprovado ou reprovado por nota ou frequência) é a consulta 6.</p></div></details>
+            <details><summary>Quantos registros tem cada tabela?</summary><div class="ans"><p>6 professores, 7 disciplinas, 8 alunos, 8 turmas, 10 matrículas e 12 avaliações: 51 no total.</p></div></details>
+          </div>
+        </section>
+      </div>
+      <div class="col">
+        <section class="block">
+          <h3>Os casos que os dados cobrem</h3>
+          <div class="tablewrap"><table class="q">
+            <tr><th>Caso</th><th>Quem</th></tr>
+            <tr><td>Aprovado</td><td>Ana (BD, média 9,20) e Felipe (Estrutura de Dados, 8,00)</td></tr>
+            <tr><td>Por nota</td><td>Bruno (BD, 5,50) e Gabriela (Redes, 6,00)</td></tr>
+            <tr><td>Por frequência</td><td>Diego (POO, 68%) e Eduarda (Eng. de Software, 55%)</td></tr>
+            <tr><td>Trancado</td><td>Camila (POO 2026.2, sem notas)</td></tr>
+            <tr><td>Sem alunos</td><td>Segurança da Informação (turma aberta e vazia) e IA (sem turma)</td></tr>
+            <tr><td>Semestre anterior</td><td>2 turmas e 3 matrículas em 2026.1</td></tr>
+          </table></div>
+        </section>
+        <section class="block">
+          <h3>Para mostrar</h3>
+          <div class="demo"><span class="label">Contagem de registros por tabela</span>
+            <div class="codebox"><pre>SELECT 'professor' AS tabela, COUNT(*) AS qtd FROM professor
+UNION ALL SELECT 'disciplina', COUNT(*) FROM disciplina
+UNION ALL SELECT 'aluno', COUNT(*) FROM aluno
+UNION ALL SELECT 'turma', COUNT(*) FROM turma
+UNION ALL SELECT 'matricula', COUNT(*) FROM matricula
+UNION ALL SELECT 'avaliacao', COUNT(*) FROM avaliacao;</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect ok"><b>Esperado:</b> 6, 7, 8, 8, 10 e 12.</p></div>
+          <div class="demo"><span class="label">CASCADE: apagar uma matrícula leva as notas junto</span>
+            <div class="codebox"><pre>DELETE FROM matricula WHERE id_matricula = 5;
+SELECT COUNT(*) FROM avaliacao WHERE id_matricula = 5;</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect ok"><b>Esperado:</b> 0. Rode o script de novo depois, para restaurar os dados.</p></div>
+        </section>
+        <section class="block">
+          <h3>Seus arquivos</h3>
+          <ul class="files">
+            <li><code>sql/02_dml.sql</code>: a carga de dados</li>
+            <li><code>docs/normalizacao.md</code>: o memorial, que está na seção 4 do PDF</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <!-- ======================= GABRIEL ======================= -->
+  <article class="person" id="gabriel" role="tabpanel" aria-labelledby="tab-gabriel" style="--c:var(--p-gabriel)" hidden>
+    <div class="person-head">
+      <div><h2>Gabriel de Souza Ribeiro</h2><p class="role">DQL (6 consultas analíticas) e documentação</p></div>
+      <span class="weight">25% + 10% da nota</span>
+    </div>
+    <div class="cols">
+      <div class="col">
+        <section class="block">
+          <h3>O que você fez</h3>
+          <ul class="did">
+            <li>As 6 consultas do roteiro, todas comentadas</li>
+            <li>Cabeçalho formal do script</li>
+            <li>Revisão de snake_case e redundâncias</li>
+          </ul>
+        </section>
+        <section class="block">
+          <h3>O que falar (cerca de 1 minuto)</h3>
+          <div class="speech">
+            <p>São seis consultas, cada uma com uma técnica do roteiro. As consultas 3, 5 e 6 respondem às três perguntas de negócio do cenário: professor com maior carga, disciplinas sem aluno e alunos reprovados.</p>
+            <p>Usamos filtro com AND e OR, junção de cinco tabelas, agregação com GROUP BY, filtro de grupos com HAVING, LEFT JOIN para achar lacunas, e CASE WHEN para classificar a situação de cada aluno.</p>
+          </div>
+        </section>
+        <section class="block">
+          <h3>Perguntas prováveis</h3>
+          <div>
+            <details><summary>Qual a diferença entre WHERE e HAVING?</summary><div class="ans"><p>WHERE filtra linhas antes de agrupar. HAVING filtra os grupos depois do GROUP BY, por isso pode usar funções agregadas, como <code>AVG(nota_obtida) &lt; 7</code> na consulta 4.</p></div></details>
+            <details><summary>Na consulta 5, por que o filtro do semestre está no ON e não no WHERE?</summary><div class="ans"><p>No WHERE, ele descartaria as disciplinas sem nenhuma turma (o semestre delas é nulo), e a IA sumiria do resultado. No ON, o LEFT JOIN mantém todas as disciplinas e só liga as turmas de 2026.2.</p></div></details>
+            <details><summary>Qual a diferença entre INNER JOIN e LEFT JOIN?</summary><div class="ans"><p>INNER traz só as linhas com correspondência nos dois lados. LEFT traz todas as linhas da esquerda e preenche com nulo o que não tem par, e é assim que se encontram registros "órfãos".</p></div></details>
+            <details><summary>Na consulta 6, por que a frequência é testada antes da nota?</summary><div class="ans"><p>O CASE para no primeiro teste verdadeiro. Quem tem frequência abaixo de 75% já está reprovado, qualquer que seja a nota. A Eduarda tem média 4,50 e 55% de frequência, e aparece como reprovada por frequência.</p></div></details>
+            <details><summary>Por que agrupar por id_matricula na consulta 6?</summary><div class="ans"><p>A média é por aluno em cada turma. Agrupar só pelo nome juntaria turmas diferentes do mesmo aluno, ou dois alunos com o mesmo nome.</p></div></details>
+            <details><summary>O que a rubrica pede de documentação?</summary><div class="ans"><p>snake_case em tudo, comentário explicando cada consulta, cabeçalho formal (instituição, professores, integrantes, SGBD, data) e nenhuma redundância.</p></div></details>
+          </div>
+        </section>
+      </div>
+      <div class="col">
+        <section class="block">
+          <h3>As 6 consultas e o que cada uma retorna</h3>
+          <div class="tablewrap"><table class="q">
+            <tr><th>#</th><th>Técnica</th><th>Resultado com os dados atuais</th></tr>
+            <tr><td>1</td><td>WHERE com AND/OR + ORDER BY</td><td>Camila 40%, Eduarda 55%, Diego 68%</td></tr>
+            <tr><td>2</td><td>INNER JOIN de 5 tabelas</td><td>10 linhas: quem cursa o quê e com quem</td></tr>
+            <tr><td>3</td><td>GROUP BY + COUNT e SUM</td><td>Carlos Henrique: 2 turmas, 160 h (maior carga)</td></tr>
+            <tr><td>4</td><td>GROUP BY + HAVING</td><td>Eng. de Software 4,50 e Redes 6,00</td></tr>
+            <tr><td>5</td><td>LEFT JOIN + IS NULL</td><td>IA e Segurança da Informação</td></tr>
+            <tr><td>6</td><td>CASE WHEN</td><td>2 aprovados, 2 por frequência, 2 por nota</td></tr>
+          </table></div>
+        </section>
+        <section class="block">
+          <h3>Para mostrar</h3>
+          <div class="demo"><span class="label">Consulta 6 isolada (alunos reprovados)</span>
+            <div class="codebox"><pre>SELECT a.nome AS aluno, d.nome_disciplina,
+       ROUND(AVG(av.nota_obtida), 2) AS media,
+       m.percentual_frequencia,
+       CASE
+           WHEN m.percentual_frequencia &lt; 75 THEN 'Reprovado por frequencia'
+           WHEN AVG(av.nota_obtida) &lt; 7 THEN 'Reprovado por nota'
+           ELSE 'Aprovado'
+       END AS situacao
+FROM aluno a
+INNER JOIN matricula m ON m.id_aluno = a.id_aluno
+INNER JOIN turma t ON t.id_turma = m.id_turma
+INNER JOIN disciplina d ON d.id_disciplina = t.id_disciplina
+INNER JOIN avaliacao av ON av.id_matricula = m.id_matricula
+WHERE t.semestre_letivo = '2026.2'
+GROUP BY m.id_matricula, a.nome, d.nome_disciplina, m.percentual_frequencia
+ORDER BY situacao, a.nome;</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect ok"><b>Esperado:</b> Ana e Felipe aprovados; Diego e Eduarda por frequência; Bruno e Gabriela por nota.</p></div>
+          <div class="demo"><span class="label">Extra: as views prontas (SQLite ou SQL Server)</span>
+            <div class="codebox"><pre>SELECT * FROM vw_disciplinas_sem_alunos;</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect ok"><b>Esperado:</b> IA "Sem turma aberta" e Segurança "Turma aberta sem alunos". Precisa rodar antes <code>apresentacao_sqlite.sql</code>.</p></div>
+        </section>
+        <section class="block">
+          <h3>Seus arquivos</h3>
+          <ul class="files">
+            <li><code>sql/03_dql.sql</code>: as consultas separadas</li>
+            <li><code>sql/educatech.sql</code>: seção 3, DQL</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </article>
+
+  <p class="foot">Resultados conferidos rodando o script no SQLite e no SQL Server 2022. Se alguém mudar os dados, os valores esperados mudam junto.</p>
+</div>
+
+<script>
+(function () {
+  const ids = ["breno", "bento", "carlos", "gabriel"];
+  const tabs = ids.map(id => document.getElementById("tab-" + id));
+  function show(id) {
+    if (!ids.includes(id)) id = "breno";
+    ids.forEach((x, i) => {
+      document.getElementById(x).hidden = x !== id;
+      tabs[i].setAttribute("aria-selected", String(x === id));
+      tabs[i].tabIndex = x === id ? 0 : -1;
+    });
+  }
+  tabs.forEach((t, i) => t.addEventListener("click", () => {
+    show(ids[i]);
+    if (location.hash !== "#" + ids[i]) history.replaceState(null, "", "#" + ids[i]);
+  }));
+  document.querySelector("nav.tabs").addEventListener("keydown", e => {
+    const cur = tabs.findIndex(t => t.getAttribute("aria-selected") === "true");
+    let n = null;
+    if (e.key === "ArrowRight") n = (cur + 1) % ids.length;
+    if (e.key === "ArrowLeft") n = (cur - 1 + ids.length) % ids.length;
+    if (n !== null) { tabs[n].click(); tabs[n].focus(); e.preventDefault(); }
+  });
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  show(location.hash.slice(1));
+
+  document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
+    const pre = btn.parentElement.querySelector("pre");
+    const text = pre.innerText;
+    const done = () => { btn.textContent = "Copiado"; setTimeout(() => (btn.textContent = "Copiar"), 1500); };
+    const fallback = () => {
+      const r = document.createRange(); r.selectNodeContents(pre);
+      const s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = "Selecionado: Ctrl+C";
+      setTimeout(() => (btn.textContent = "Copiar"), 2500);
+    };
+    try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+  }));
+})();
+</script>
