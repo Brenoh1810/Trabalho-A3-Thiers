@@ -1,7 +1,12 @@
 -- =============================================================
--- EducaTech · DQL (consultas analíticas)
--- Responsável: Gabriel
--- Depende de: sql/01_ddl.sql (Bento) e sql/02_dml.sql (Carlos)
+-- Trabalho A3 - Banco de Dados
+-- Centro Universitario UNA
+-- Professores: Thiers Hofman / Gustavo Fernandes
+-- Aluno: Gabriel de Souza Ribeiro - RA 32515696
+-- Sistema: EducaTech (Gestao Academica - Opcao C)
+-- SGBD: SQLite3
+-- Data: 29/11/2026
+-- Descricao: consultas analiticas (DQL) do sistema EducaTech
 -- Semestre corrente: '2026.2'
 -- =============================================================
 
