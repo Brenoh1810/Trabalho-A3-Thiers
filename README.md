@@ -33,6 +33,8 @@ sql/educatech.sql script único final (DDL + DML + DQL), SQLite3  (Bento, na int
 sql/educatech_mssql.sql  mesma coisa adaptada para SQL Server 2016+
 sql/apresentacao_sqlite.sql  extras para apresentar: 4 views (rodar depois do script)
 sql/apresentacao_mssql.sql   extras para apresentar: 4 views e 4 procedures (SQL Server)
+sql/testes_sqlite.sql        testes automatizados (41): estrutura, dados, restricoes, FKs e consultas
+sql/testes_mssql.sql         testes automatizados (46): os mesmos + views e procedures (SQL Server)
 ```
 
 ## Divisão e ordem de trabalho
@@ -58,7 +60,7 @@ Breno entrega primeiro, porque o esquema lógico alimenta o DDL, o DML e as cons
 - [x] Bento junta DDL, DML e DQL em `sql/educatech.sql`
 - [x] Rodar o script do zero em banco vazio, sem nenhum erro (SQLite e SQL Server 2022, incluindo views e procedures)
 - [ ] Nomes de tabelas e colunas do PDF iguais aos do script
-- [ ] As 6 consultas retornam resultados coerentes com os dados inseridos
+- [x] As 6 consultas retornam resultados coerentes com os dados inseridos (conferido pelos arquivos de testes)
 - [ ] Cabeçalho formal, comentários nas consultas e snake_case em tudo
 - [ ] Breno fecha o PDF (DER, esquema lógico, normalização)
 - [ ] Todos revisam os dois arquivos antes de entregar
