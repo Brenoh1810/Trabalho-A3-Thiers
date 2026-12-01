@@ -30,7 +30,9 @@ sql/01_ddl.sql    CREATE TABLE das 6 tabelas                 (Bento)
 sql/02_dml.sql    INSERTs de 5 a 10 registros por tabela     (Carlos)
 sql/03_dql.sql    6 consultas analíticas comentadas          (Gabriel)
 sql/educatech.sql script único final (DDL + DML + DQL), SQLite3  (Bento, na integração)
-sql/educatech_mssql.sql  mesma coisa adaptada para SQL Server 2016+
+sql/educatech_mssql.sql  ARQUIVO DE ENTREGA: mesma coisa para SQL Server 2016+, com PRINT
+                         da pergunta de cada consulta e, comentados no final, views,
+                         procedures, roteiro e testes (descomentar na apresentacao)
 sql/apresentacao_sqlite.sql  extras para apresentar: 4 views (rodar depois do script)
 sql/apresentacao_mssql.sql   extras para apresentar: 4 views e 4 procedures (SQL Server)
 sql/testes_sqlite.sql        testes automatizados (41): estrutura, dados, restricoes, FKs e consultas
