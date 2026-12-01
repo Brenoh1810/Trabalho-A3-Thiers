@@ -4,7 +4,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: faixa comum no topo, abas por integrante, e o card da pessoa em duas colunas (fala + perguntas | demo + arquivos) */
+/* Layout: faixa comum no topo, abas por integrante, e o card da pessoa em duas colunas (o que fez + perguntas | demo + arquivos) */
 :root {
   --bg: #f5f6f8;
   --surface: #ffffff;
@@ -73,8 +73,6 @@ nav.tabs button:focus-visible, .copy:focus-visible, summary:focus-visible { outl
 .col { display: grid; gap: 20px; align-content: start; min-width: 0; }
 section.block { display: grid; gap: 8px; min-width: 0; }
 ul.did { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
-.speech { border-left: 3px solid var(--c); padding: 4px 0 4px 14px; display: grid; gap: 8px; }
-.speech p { max-width: 68ch; }
 
 details { border: 1px solid var(--line); border-radius: 8px; background: var(--bg); }
 details + details { margin-top: 6px; }
@@ -101,13 +99,26 @@ table.q td:first-child { font-family: var(--font-display); font-weight: 700; col
 .tablewrap { overflow-x: auto; }
 ul.files { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap: 3px; }
 .foot { color: var(--muted); font-size: 0.82rem; }
+@media print {
+  body { background: #fff; font-size: 12.5px; }
+  .wrap { max-width: none; padding: 0; gap: 14px; }
+  nav.tabs, .copy { display: none; }
+  .person, .person[hidden], .cols, .col, section.block { display: block; }
+  .person { break-before: page; padding: 16px; animation: none; }
+  .person-head { margin-bottom: 14px; }
+  section.block { margin-bottom: 16px; }
+  section.block > h3 { margin-bottom: 8px; break-after: avoid; }
+  .demo { margin-bottom: 10px; }
+  details, .demo, .codebox, .tablewrap { break-inside: avoid; }
+  .codebox pre { padding-right: 12px; white-space: pre-wrap; }
+}
 @media (prefers-reduced-motion: no-preference) { .person { animation: in .18s ease-out; } @keyframes in { from { opacity: .6; transform: translateY(3px); } to { opacity: 1; transform: none; } } }
 </style>
 
 <div class="wrap">
   <header class="top">
     <h1>Cards da apresentação · EducaTech</h1>
-    <p class="sub">Um card por integrante: o que você fez, o que falar em cerca de um minuto, as perguntas que o professor pode fazer (clique para ver a resposta) e os comandos para demonstrar ao vivo.</p>
+    <p class="sub">Um card por integrante: o que fez, as perguntas que o professor pode fazer (clique para ver a resposta) e os comandos para demonstrar ao vivo no SQL Server, com o resultado esperado.</p>
   </header>
 
   <section class="common" aria-label="Informações comuns">
@@ -117,7 +128,7 @@ ul.files { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap:
       <div class="fact"><b>51 registros</b><span>6 professores, 7 disciplinas, 8 alunos, 8 turmas, 10 matrículas, 12 avaliações</span></div>
       <div class="fact"><b>Semestre 2026.2</b><span>"Turmas ativas" = <code>semestre_letivo = '2026.2'</code>; 2026.1 é o anterior</span></div>
       <div class="fact"><b>Aprovado</b><span>média ≥ 7,0 e frequência ≥ 75%</span></div>
-      <div class="fact"><b>SQLite3</b><span>script principal; versão SQL Server testada no SQL Server 2022</span></div>
+      <div class="fact"><b>SQL Server</b><span>entrega: <code>sql/educatech_mssql.sql</code>, testado no SQL Server 2022; há uma versão SQLite equivalente</span></div>
       <div class="fact"><b>snake_case</b><span>nomes do enunciado convertidos: <code>PercentualFrequencia</code> → <code>percentual_frequencia</code></span></div>
     </div>
     <div class="order" aria-label="Ordem sugerida de apresentação">
@@ -151,17 +162,8 @@ ul.files { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap:
             <li>DER conceitual em notação de Chen, com cardinalidades (mín,máx)</li>
             <li>Modelo lógico com PK, FK e UNIQUE, e o dicionário de dados</li>
             <li>Montagem do PDF final, com o memorial do Carlos</li>
-            <li>Extras: versão SQL Server, 4 views e 4 procedures</li>
+            <li>Extras: versão SQL Server, 4 views, 4 procedures e 46 testes automatizados</li>
           </ul>
-        </section>
-        <section class="block">
-          <h3>O que falar (cerca de 1 minuto)</h3>
-          <div class="speech">
-            <p>O EducaTech controla disciplinas, turmas, professores, alunos, matrículas e notas. Partimos das seis tabelas mínimas do enunciado.</p>
-            <p>No DER, professor e disciplina têm relação 1:N com turma. Aluno e turma têm relação N:N, resolvida pela entidade associativa matrícula. A matrícula guarda o que é do vínculo: data, frequência e status.</p>
-            <p>As notas viraram uma tabela própria, a avaliação, ligada à matrícula. Guardar nota1, nota2 e nota3 na matrícula criaria um grupo repetitivo, o que quebra a 1FN.</p>
-            <p>No modelo lógico, cada tabela tem uma chave substituta <code>id_</code>, e as regras do negócio viraram constraints: RA, CPF e matrícula docente únicos, nota de 0 a 10 e frequência de 0 a 100.</p>
-          </div>
         </section>
         <section class="block">
           <h3>Perguntas prováveis</h3>
@@ -172,7 +174,7 @@ ul.files { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap:
             <details><summary>Qual a diferença entre o modelo conceitual e o lógico?</summary><div class="ans"><p>O conceitual mostra entidades, atributos e relacionamentos, sem pensar em tabelas. O lógico já é o esquema relacional: tabelas, colunas, tipos, PK, FK e o N:N transformado em tabela.</p></div></details>
             <details><summary>Por que a frequência fica na matrícula e a nota na avaliação?</summary><div class="ans"><p>A frequência é uma por aluno em cada turma, então pertence ao vínculo. A nota é uma por prova (A1, A2, A3), e há várias por matrícula, então vira linhas de outra tabela.</p></div></details>
             <details><summary>Por que RESTRICT na maioria das FKs e CASCADE em avaliação?</summary><div class="ans"><p>RESTRICT impede apagar professor, disciplina, aluno ou turma que ainda tenham registros ligados, preservando o histórico. Nota não existe sem matrícula, então apagar a matrícula leva as notas junto.</p></div></details>
-            <details><summary>Por que SQLite?</summary><div class="ans"><p>Roda sem servidor, qualquer pessoa testa o script do zero em segundos, e tem PK, FK, NOT NULL, UNIQUE e CHECK. Também fizemos a versão SQL Server, seguindo a matriz de portabilidade do enunciado, e testamos no SQL Server 2022.</p></div></details>
+            <details><summary>Por que entregar em SQL Server se também existe a versão SQLite?</summary><div class="ans"><p>Começamos em SQLite, que roda sem servidor e tem PK, FK, NOT NULL, UNIQUE e CHECK. A versão SQL Server segue a matriz de portabilidade do enunciado e permite stored procedures, que o SQLite não tem. As duas foram testadas do zero.</p></div></details>
           </div>
         </section>
       </div>
@@ -180,6 +182,7 @@ ul.files { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap:
         <section class="block">
           <h3>Para mostrar</h3>
           <div class="demo"><span class="label">Abra o PDF nas figuras</span><p class="expect">Figura 1 (DER, página 4) e Figura 2 (modelo lógico, página 5) de <code>modelagem/modelagem.pdf</code>.</p></div>
+          <p class="expect">Os extras abaixo ficam na seção 4 do <code>educatech_mssql.sql</code>, comentada: selecione a seção, descomente com Ctrl+K, Ctrl+U e rode com F5.</p>
           <div class="demo"><span class="label">Extra no SQL Server: boletim de um aluno por procedure</span>
             <div class="codebox"><pre>EXEC sp_boletim_aluno @ra = '202510002';</pre><button class="copy" type="button">Copiar</button></div>
             <p class="expect ok"><b>Esperado:</b> o histórico do Bruno, reprovado por nota em 2026.1 e com média 5,50 em 2026.2.</p></div>
@@ -194,7 +197,7 @@ ul.files { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap:
             <li><code>modelagem/modelagem.pdf</code>: o entregável 1</li>
             <li><code>modelagem/esquema-logico.md</code> e <code>modelagem/der.md</code></li>
             <li><code>docs/decisoes-iniciais.md</code></li>
-            <li><code>sql/educatech_mssql.sql</code> e <code>sql/apresentacao_mssql.sql</code></li>
+            <li><code>sql/educatech_mssql.sql</code>: seções 4 (views e procedures) e 5 (testes)</li>
           </ul>
         </section>
       </div>
@@ -212,60 +215,53 @@ ul.files { margin: 0; padding-left: 18px; font-size: 0.9rem; display: grid; gap:
         <section class="block">
           <h3>O que você fez</h3>
           <ul class="did">
-            <li><code>CREATE TABLE</code> das 6 tabelas, com tipos do SQLite</li>
+            <li><code>CREATE TABLE</code> das 6 tabelas</li>
             <li>Constraints nomeadas: <code>pk_</code>, <code>fk_</code>, <code>uq_</code> e <code>ck_</code></li>
             <li>CHECK de nota (0 a 10), frequência (0 a 100), turno, titulação, status, tipo de avaliação, carga horária e CPF</li>
             <li>UNIQUE compostos: (id_aluno, id_turma) e (id_matricula, tipo_avaliacao)</li>
-            <li>Junção de DDL, DML e DQL em <code>sql/educatech.sql</code></li>
+            <li>Junção de DDL, DML e DQL no script único</li>
           </ul>
-        </section>
-        <section class="block">
-          <h3>O que falar (cerca de 1 minuto)</h3>
-          <div class="speech">
-            <p>O DDL transforma o modelo lógico em tabelas. A ordem de criação segue as dependências: primeiro professor, disciplina e aluno, depois turma, matrícula e avaliação.</p>
-            <p>Toda regra do negócio virou uma constraint com nome, então qualquer dado inválido é recusado pelo próprio banco e a mensagem de erro diz qual regra foi quebrada.</p>
-            <p>O script único começa ligando a verificação de chave estrangeira e apagando as tabelas na ordem inversa. Assim ele roda do início ao fim sem intervenção, quantas vezes for preciso.</p>
-          </div>
         </section>
         <section class="block">
           <h3>Perguntas prováveis</h3>
           <div>
-            <details><summary>Para que serve o PRAGMA foreign_keys = ON?</summary><div class="ans"><p>No SQLite, a verificação de chave estrangeira vem desligada por padrão. Sem esse comando, o banco aceitaria uma turma com disciplina que não existe.</p></div></details>
+            <details><summary>Como o script roda de novo sem dar erro?</summary><div class="ans"><p>O <code>IF DB_ID(...) IS NULL</code> só cria o banco se ele não existir, e o <code>DROP TABLE IF EXISTS</code> apaga as tabelas antes de recriar. Na versão SQLite também é preciso o <code>PRAGMA foreign_keys = ON</code>, porque lá a verificação de FK vem desligada.</p></div></details>
             <details><summary>Por que o DROP TABLE é na ordem inversa?</summary><div class="ans"><p>Porque uma tabela filha depende da pai. Apagando primeiro avaliação e matrícula, nenhuma FK impede apagar as tabelas de cima.</p></div></details>
             <details><summary>Qual a diferença entre PRIMARY KEY e UNIQUE?</summary><div class="ans"><p>Os dois impedem valor repetido. A PK é a identidade da linha (uma por tabela, não aceita nulo) e é para onde as FKs apontam. UNIQUE marca outras colunas que também não podem repetir, como RA, CPF e e-mail.</p></div></details>
             <details><summary>Por que dar nome às constraints?</summary><div class="ans"><p>A mensagem de erro passa a dizer qual regra falhou, por exemplo <code>ck_avaliacao_nota_obtida</code>, e fica fácil alterar ou remover uma regra específica depois.</p></div></details>
             <details><summary>Por que datas ficam como TEXT no SQLite?</summary><div class="ans"><p>O SQLite não tem tipo DATE próprio. O formato ISO AAAA-MM-DD ordena e compara corretamente como texto. Na versão SQL Server usamos o tipo DATE.</p></div></details>
-            <details><summary>Como o banco impede um aluno de se matricular duas vezes na mesma turma?</summary><div class="ans"><p>Pelo <code>UNIQUE (id_aluno, id_turma)</code> na matrícula. Dá para mostrar ao vivo com o terceiro comando ao lado.</p></div></details>
+            <details><summary>Como o banco impede um aluno de se matricular duas vezes na mesma turma?</summary><div class="ans"><p>Pelo <code>UNIQUE (id_aluno, id_turma)</code> na matrícula. Dá para mostrar ao vivo com o comando 3 de "Para mostrar".</p></div></details>
           </div>
         </section>
       </div>
       <div class="col">
         <section class="block">
-          <h3>Para mostrar (no SQLite, depois de rodar o script)</h3>
+          <h3>Para mostrar (no SSMS, banco educatech)</h3>
           <div class="demo"><span class="label">1. Rodar o script do zero</span>
-            <div class="codebox"><pre>sqlite3 educatech.db &lt; sql/educatech.sql</pre><button class="copy" type="button">Copiar</button></div>
-            <p class="expect ok"><b>Esperado:</b> roda sem erro e mostra as 6 consultas. Pode rodar de novo: o DROP TABLE recria tudo.</p></div>
+            <p class="expect">Abra <code>sql/educatech_mssql.sql</code> e aperte F5.</p>
+            <p class="expect ok"><b>Esperado:</b> 6 tabelas de resultado na aba Results e o PRINT de cada pergunta na aba Messages. Pode rodar de novo: o script apaga e recria tudo.</p></div>
           <div class="demo"><span class="label">2. CHECK: nota fora da faixa</span>
             <div class="codebox"><pre>INSERT INTO avaliacao (id_matricula, tipo_avaliacao, nota_obtida, data_lancamento)
 VALUES (4, 'A2', 11, '2026-11-30');</pre><button class="copy" type="button">Copiar</button></div>
-            <p class="expect err"><b>Erro:</b> CHECK constraint failed: ck_avaliacao_nota_obtida</p></div>
+            <p class="expect err"><b>Erro:</b> Msg 547, conflito com a CHECK constraint "ck_avaliacao_nota_obtida"</p></div>
           <div class="demo"><span class="label">3. UNIQUE composto: matrícula repetida</span>
             <div class="codebox"><pre>INSERT INTO matricula (id_aluno, id_turma, data_matricula, percentual_frequencia, status_matricula)
 VALUES (1, 3, '2026-08-10', 90, 'Cursando');</pre><button class="copy" type="button">Copiar</button></div>
-            <p class="expect err"><b>Erro:</b> UNIQUE constraint failed: matricula.id_aluno, matricula.id_turma</p></div>
-          <div class="demo"><span class="label">4. FK com RESTRICT: apagar professor que tem turma</span>
+            <p class="expect err"><b>Erro:</b> Msg 2627, violação da UNIQUE KEY constraint 'uq_matricula_aluno_turma'</p></div>
+          <div class="demo"><span class="label">4. FK: apagar professor que tem turma</span>
             <div class="codebox"><pre>DELETE FROM professor WHERE id_professor = 1;</pre><button class="copy" type="button">Copiar</button></div>
-            <p class="expect err"><b>Erro:</b> FOREIGN KEY constraint failed</p></div>
+            <p class="expect err"><b>Erro:</b> Msg 547, conflito com a REFERENCE constraint "fk_turma_professor"</p></div>
           <div class="demo"><span class="label">5. CHECK de domínio: turno inválido</span>
             <div class="codebox"><pre>INSERT INTO turma (id_disciplina, id_professor, semestre_letivo, turno, sala)
-VALUES (1, 1, '2026.2', 'Madrugada', 'Sala 1');</pre><button class="copy" type="button">Copiar</button></div>
-            <p class="expect err"><b>Erro:</b> CHECK constraint failed: ck_turma_turno</p></div>
+VALUES (1, 1, '2026.2', 'Dia', 'Sala 1');</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect err"><b>Erro:</b> Msg 547, conflito com a CHECK constraint "ck_turma_turno"</p></div>
         </section>
         <section class="block">
           <h3>Seus arquivos</h3>
           <ul class="files">
             <li><code>sql/01_ddl.sql</code>: o DDL separado</li>
-            <li><code>sql/educatech.sql</code>: o script único, o entregável 2</li>
+            <li><code>sql/educatech_mssql.sql</code>: o arquivo de entrega (seções 0 e 1)</li>
+            <li><code>sql/educatech.sql</code>: a versão SQLite</li>
           </ul>
         </section>
       </div>
@@ -289,18 +285,10 @@ VALUES (1, 1, '2026.2', 'Madrugada', 'Sala 1');</pre><button class="copy" type="
           </ul>
         </section>
         <section class="block">
-          <h3>O que falar (cerca de 1 minuto)</h3>
-          <div class="speech">
-            <p>Os dados foram montados para provar que as consultas funcionam. Tem aluno aprovado, reprovado por nota, reprovado por frequência, uma matrícula trancada, turmas em 2026.1 e 2026.2, e disciplinas sem aluno no semestre atual.</p>
-            <p>A ordem dos INSERTs respeita as chaves estrangeiras: professor, disciplina e aluno primeiro, depois turma, matrícula e avaliação.</p>
-            <p>Na normalização: a 1FN tirou as notas repetidas de dentro da matrícula. A 2FN é garantida porque nenhum atributo depende só de parte de uma chave composta. A 3FN, porque turma guarda só as FKs de disciplina e professor, e não os dados deles.</p>
-          </div>
-        </section>
-        <section class="block">
           <h3>Perguntas prováveis</h3>
           <div>
             <details><summary>Por que essa ordem nos INSERTs?</summary><div class="ans"><p>Uma linha filha só pode apontar para uma linha pai que já existe. Inserir uma turma antes da disciplina dela daria erro de FK.</p></div></details>
-            <details><summary>Como você sabia os ids para usar nas FKs?</summary><div class="ans"><p>O autoincremento começa em 1 e o script apaga e recria as tabelas, então os ids saem sempre na mesma ordem dos INSERTs. Os comentários no DML marcam o id de cada turma e matrícula.</p></div></details>
+            <details><summary>Como você sabia os ids para usar nas FKs?</summary><div class="ans"><p>O autoincremento (IDENTITY no SQL Server) começa em 1 e o script apaga e recria as tabelas, então os ids saem sempre na mesma ordem dos INSERTs. Os comentários no DML marcam o id de cada turma e matrícula.</p></div></details>
             <details><summary>Explique a 2FN na tabela matrícula.</summary><div class="ans"><p>A chave candidata é (id_aluno, id_turma). Data, frequência e status dependem do par inteiro, porque descrevem aquele aluno naquela turma. Nome do aluno ou sala da turma dependeriam só de uma parte, por isso ficam nas tabelas deles.</p></div></details>
             <details><summary>Dê um exemplo de dependência transitiva que foi evitada.</summary><div class="ans"><p>Se turma guardasse a carga horária: id_turma → id_disciplina → carga_horaria. Mudar a carga de uma disciplina obrigaria a mudar várias turmas. Por isso a carga fica só na disciplina.</p></div></details>
             <details><summary>status_matricula não é redundante com nota e frequência?</summary><div class="ans"><p>Não. Ele registra a situação oficial na secretaria, e estados como "Cursando" e "Trancado" não saem das notas. A situação calculada (aprovado ou reprovado por nota ou frequência) é a consulta 6.</p></div></details>
@@ -332,14 +320,17 @@ UNION ALL SELECT 'matricula', COUNT(*) FROM matricula
 UNION ALL SELECT 'avaliacao', COUNT(*) FROM avaliacao;</pre><button class="copy" type="button">Copiar</button></div>
             <p class="expect ok"><b>Esperado:</b> 6, 7, 8, 8, 10 e 12.</p></div>
           <div class="demo"><span class="label">CASCADE: apagar uma matrícula leva as notas junto</span>
-            <div class="codebox"><pre>DELETE FROM matricula WHERE id_matricula = 5;
-SELECT COUNT(*) FROM avaliacao WHERE id_matricula = 5;</pre><button class="copy" type="button">Copiar</button></div>
-            <p class="expect ok"><b>Esperado:</b> 0. Rode o script de novo depois, para restaurar os dados.</p></div>
+            <div class="codebox"><pre>BEGIN TRANSACTION;
+DELETE FROM matricula WHERE id_matricula = 5;
+SELECT COUNT(*) AS notas_restantes FROM avaliacao WHERE id_matricula = 5;
+ROLLBACK TRANSACTION;</pre><button class="copy" type="button">Copiar</button></div>
+            <p class="expect ok"><b>Esperado:</b> 0. O ROLLBACK desfaz a exclusão, então os dados continuam iguais.</p></div>
         </section>
         <section class="block">
           <h3>Seus arquivos</h3>
           <ul class="files">
             <li><code>sql/02_dml.sql</code>: a carga de dados</li>
+            <li><code>sql/educatech_mssql.sql</code>: seção 2</li>
             <li><code>docs/normalizacao.md</code>: o memorial, que está na seção 4 do PDF</li>
           </ul>
         </section>
@@ -362,13 +353,6 @@ SELECT COUNT(*) FROM avaliacao WHERE id_matricula = 5;</pre><button class="copy"
             <li>Cabeçalho formal do script</li>
             <li>Revisão de snake_case e redundâncias</li>
           </ul>
-        </section>
-        <section class="block">
-          <h3>O que falar (cerca de 1 minuto)</h3>
-          <div class="speech">
-            <p>São seis consultas, cada uma com uma técnica do roteiro. As consultas 3, 5 e 6 respondem às três perguntas de negócio do cenário: professor com maior carga, disciplinas sem aluno e alunos reprovados.</p>
-            <p>Usamos filtro com AND e OR, junção de cinco tabelas, agregação com GROUP BY, filtro de grupos com HAVING, LEFT JOIN para achar lacunas, e CASE WHEN para classificar a situação de cada aluno.</p>
-          </div>
         </section>
         <section class="block">
           <h3>Perguntas prováveis</h3>
@@ -399,7 +383,7 @@ SELECT COUNT(*) FROM avaliacao WHERE id_matricula = 5;</pre><button class="copy"
           <h3>Para mostrar</h3>
           <div class="demo"><span class="label">Consulta 6 isolada (alunos reprovados)</span>
             <div class="codebox"><pre>SELECT a.nome AS aluno, d.nome_disciplina,
-       ROUND(AVG(av.nota_obtida), 2) AS media,
+       CAST(AVG(av.nota_obtida) AS DECIMAL(4,2)) AS media,
        m.percentual_frequencia,
        CASE
            WHEN m.percentual_frequencia &lt; 75 THEN 'Reprovado por frequencia'
@@ -415,22 +399,22 @@ WHERE t.semestre_letivo = '2026.2'
 GROUP BY m.id_matricula, a.nome, d.nome_disciplina, m.percentual_frequencia
 ORDER BY situacao, a.nome;</pre><button class="copy" type="button">Copiar</button></div>
             <p class="expect ok"><b>Esperado:</b> Ana e Felipe aprovados; Diego e Eduarda por frequência; Bruno e Gabriela por nota.</p></div>
-          <div class="demo"><span class="label">Extra: as views prontas (SQLite ou SQL Server)</span>
+          <div class="demo"><span class="label">Extra: as views prontas</span>
             <div class="codebox"><pre>SELECT * FROM vw_disciplinas_sem_alunos;</pre><button class="copy" type="button">Copiar</button></div>
-            <p class="expect ok"><b>Esperado:</b> IA "Sem turma aberta" e Segurança "Turma aberta sem alunos". Precisa rodar antes <code>apresentacao_sqlite.sql</code>.</p></div>
+            <p class="expect ok"><b>Esperado:</b> IA "Sem turma aberta" e Segurança "Turma aberta sem alunos". Antes, descomente e rode a seção 4 do <code>educatech_mssql.sql</code>.</p></div>
         </section>
         <section class="block">
           <h3>Seus arquivos</h3>
           <ul class="files">
             <li><code>sql/03_dql.sql</code>: as consultas separadas</li>
-            <li><code>sql/educatech.sql</code>: seção 3, DQL</li>
+            <li><code>sql/educatech_mssql.sql</code>: seção 3, com um PRINT da pergunta antes de cada consulta</li>
           </ul>
         </section>
       </div>
     </div>
   </article>
 
-  <p class="foot">Resultados conferidos rodando o script no SQLite e no SQL Server 2022. Se alguém mudar os dados, os valores esperados mudam junto.</p>
+  <p class="foot">Resultados conferidos no SQL Server 2022 (46 de 46 testes) e no SQLite. Se alguém mudar os dados, os valores esperados mudam junto.</p>
 </div>
 
 <script>
@@ -457,6 +441,9 @@ ORDER BY situacao, a.nome;</pre><button class="copy" type="button">Copiar</butto
     if (n !== null) { tabs[n].click(); tabs[n].focus(); e.preventDefault(); }
   });
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  const openAll = () => document.querySelectorAll("details").forEach(d => (d.open = true));
+  window.addEventListener("beforeprint", openAll);
+  if (/[?&]pdf\b/.test(location.search)) openAll();
   show(location.hash.slice(1));
 
   document.querySelectorAll(".copy").forEach(btn => btn.addEventListener("click", () => {
